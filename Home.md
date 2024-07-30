@@ -13,11 +13,4 @@ Races of Thana was created to bring a more realistic RPG-feel to Minecraft in th
 * Extremely easy to use & understand
   * With a single drag & drop, you'd already be good to go. To customize your races, simply modify the configuration file(s) as you'd like, and type `/races reload`. That's it, literally.
 
-Extensive explanations are down below. It has all the information you need.
-
-* [[What is Iris|Home]]
-* 📌Getting started
-  * [[Installation|getting-started-installation]]
-  * [[Quick start|getting-started-quick-start]]
-
 In need of support? I'd love to help you out via the [Discord server](https://discord.gg/RYKw8Cg) or [discussion thread](https://www.spigotmc.org/threads/332737).
