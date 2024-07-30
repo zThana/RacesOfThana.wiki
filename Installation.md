@@ -1,12 +1,10 @@
 Races of Thana requires the [Spigot](https://www.spigotmc.org) or [Bukkit](https://bukkit.org) API. Popular alternatives such as [Paper](https://papermc.io) and [Purpur](https://purpurmc.org) are not supported.
 
-# Plugin Installation
+## Plugin Installation
 
 Races of Thana is only available on SpigotMC through [this](https://www.spigotmc.org/resources/59110) link.
 1. Drag and drop the RacesOfThana.jar file into your plugins/ folder.
 2. Start/Restart your the server.
-
-***
 
 ## Dependencies
 
