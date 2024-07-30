@@ -354,27 +354,6 @@ race:
     disabled: '&cRace chat disabled.'
 ```
 
-## pvpconfig.yml
-```yaml
-# Do you want to create custom rules for PvP?
-pvp-module-enabled: true
-
-races:
-  elf:
-    enabled: true
-    # Any ally cannot be hit, but it's not mutual.
-    # In this case, elves cannot hit humans, but humans can still hit elves.
-    # To create a mutual alliance, you must also state that elves are allies of humans (see below).
-    allies: human
-  human:
-    enabled: true
-    allies: elf
-  dummy:
-    enabled: true
-    # You can assign multiple allies like so (divided by a comma, no space).
-    allies: elf,human
-```
-
 ## hooks.yml
 ```yaml
 # If you use CombatLogX, you can make it compatible with Races of Thana by enabling it (set to true).
