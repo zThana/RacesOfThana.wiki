@@ -2,7 +2,7 @@
 
 Races of Thana was created to bring a more realistic RPG-feel to Minecraft in the form of truly custom races as opposed to just the addition of potion effects as a permanent passive, and a set of permissions.
 
-## Core Features:
+## Core Features
 * Custom Races
   * Truly custom races. Give every race their own set of attributes (& custom attributes!), passive effects, day & night effects, permissions, sounds, and much more!
   * By being able to trigger things on time (day / night events), it has never before become easier to change the skin of people from a certain race.
