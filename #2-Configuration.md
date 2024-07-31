@@ -1,5 +1,19 @@
 ![876f2b722154b00aeb2b29c7b9852f18bc6849eb](https://github.com/user-attachments/assets/422c1e0d-6778-44fa-99f9-ca415e944938)
 
+# Placeholders ([PlaceholderAPI](https://www.spigotmc.org/resources/6245) support)
+**All** placeholders available through PlaceholderAPI are supported within the configuration files. Additionally, "%prefix%" gets translated to the configured `prefix` string.
+
+
+> For the placeholders shown below, replace "racename" with the name of an existing race.
+
+These placeholders can be used in other plugins:
+| Placeholder | Description |
+| ------- | ------- |
+| %racesofthana_player_race% | Player's race (for internal use) |
+| %racesofthana_player_race_displayname% | Display name of the player's race |
+| %racesofthana_totalcount_racename% | Total count of a certain race |
+| %racesofthana_onlinecount_racename% | Total online count of a certain race |
+
 # Configuration Files
 ## config.yml
 ```yaml
