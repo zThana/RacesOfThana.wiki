@@ -18,6 +18,6 @@ The only hard (required) dependency is a permission manager. All other dependenc
 ## Next Steps
 Once your server has installed the plugin, all configuration files will be generated and located inside `plugins/RacesOfThana/`.
 
-`races/` (subfolder), `config.yml`, `hooks.yml`, `lang.yml`, `players.yml`, `pvpconfig.yml`
+`races/` (subfolder), `config.yml`, `hooks.yml`, `lang.yml`, `players.yml`
 
 The `races/` subfolder will contain several .yml files which are default races to give you a preview of what's possible.
