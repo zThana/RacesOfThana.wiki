@@ -7,6 +7,7 @@
 # Modules
 
 > `display-name` will be displayed when using the `%racesofthana_player_race_displayname%` placeholder.
+> `token-cost` is the amount of race tokens the player must have in their inventory to change to that race within the race GUI.
 
 > [!NOTE]
 > Each module requires you to set `enabled` to `true`. This defaults to false when not present.
@@ -495,6 +496,7 @@ GoblinSneak:
 
 ```yaml
 display-name: '#aa60c7Elf'
+token-cost: 2
 commands:
   enabled: true
   day:
