@@ -1,7 +1,11 @@
 ![876f2b722154b00aeb2b29c7b9852f18bc6849eb](https://github.com/user-attachments/assets/422c1e0d-6778-44fa-99f9-ca415e944938)
 
 # Placeholders ([PlaceholderAPI](https://www.spigotmc.org/resources/6245) support)
-**All** placeholders available through PlaceholderAPI are supported within the configuration files. Additionally, "%prefix%" gets translated to the configured `prefix` string.
+
+**All** placeholders available through PlaceholderAPI are supported within the configuration files. Additionally, "
+%prefix%" gets translated to the configured `prefix` string.
+
+You can use hex colors by using the following format: `&#RRGGBB` (e.g. `&#FF0000` for red). You can customize the prefix of hex colors (the "&#" part) in the `config.yml` file.
 
 
 > For the placeholders shown below, replace "racename" with the name of an existing race.
@@ -15,7 +19,13 @@ These placeholders can be used in other plugins:
 | %racesofthana_onlinecount_racename% | Total online count of a certain race |
 
 # Configuration Files
+
 ## config.yml
+
+### Race Token
+
+Race tokens are items that players can use to change their race. You
+
 ```yaml
 # --------------------------- #
 #   Races of Thana // Thana   #
@@ -41,14 +51,14 @@ per-race-permissions: false
 levels:
   enabled: true
   # Level 1 requires 85 XP, level 2 requires 180 XP, level 3 requires 285 XP, and so on
-  formula: 50 + (25 * level) + (10 * (level ^ 2))
+  formula: 50+(25*level)+(10*(level^2))
   level-cap: 100
 
 world-settings:
   # Races are nullified within these worlds.
   blacklisted-worlds:
-  - sandbox
-  - exampleWorld2
+    - sandbox
+    - exampleWorld2
   worldname:
     # permanent-time can either be day or night.
     # The plugin will consider the world to always be stuck in the specified time.
@@ -69,10 +79,10 @@ token:
     material: NETHER_STAR
     durability: 0
     lore:
-    - '&eGive this to the race npc'
-    - '&eto change your race!'
+      - '&eGive this to the race npc'
+      - '&eto change your race!'
     item-flags:
-    - HIDE_ATTRIBUTES
+      - HIDE_ATTRIBUTES
 
 # Decorative items within the race selection GUI.
 # Race-specific items are modified within their own configuration file.
@@ -83,244 +93,245 @@ gui:
     durability: 0
     slot: 0
     lore:
-    - '&4» &cSelect your race!'
-    - ''
-    - '&6» &3Hover over a race'
-    - '&6» &3for more info!'
+      - '&4» &cSelect your race!'
+      - ''
+      - '&6» &3Hover over a race'
+      - '&6» &3for more info!'
     item-flags:
-    - HIDE_ATTRIBUTES
+      - HIDE_ATTRIBUTES
   banner1:
     display-name: '&0'
     material: BLACK_STAINED_GLASS_PANE
     durability: 0
     slot: 1
     lore:
-    - '&4» &cSelect your race!'
-    - ''
-    - '&6» &3Hover over a race'
-    - '&6» &3for more info!'
+      - '&4» &cSelect your race!'
+      - ''
+      - '&6» &3Hover over a race'
+      - '&6» &3for more info!'
     item-flags:
-    - HIDE_ATTRIBUTES
+      - HIDE_ATTRIBUTES
   banner2:
     display-name: '&0'
     material: BLACK_STAINED_GLASS_PANE
     durability: 0
     slot: 2
     lore:
-    - '&4» &cSelect your race!'
-    - ''
-    - '&6» &3Hover over a race'
-    - '&6» &3for more info!'
+      - '&4» &cSelect your race!'
+      - ''
+      - '&6» &3Hover over a race'
+      - '&6» &3for more info!'
     item-flags:
-    - HIDE_ATTRIBUTES
+      - HIDE_ATTRIBUTES
   banner3:
     display-name: '&0'
     material: BLACK_STAINED_GLASS_PANE
     durability: 0
     slot: 3
     lore:
-    - '&4» &cSelect your race!'
-    - ''
-    - '&6» &3Hover over a race'
-    - '&6» &3for more info!'
+      - '&4» &cSelect your race!'
+      - ''
+      - '&6» &3Hover over a race'
+      - '&6» &3for more info!'
     item-flags:
-    - HIDE_ATTRIBUTES
+      - HIDE_ATTRIBUTES
   banner4:
     display-name: '&0'
     material: BLACK_STAINED_GLASS_PANE
     durability: 0
     slot: 4
     lore:
-    - '&4» &cSelect your race!'
-    - ''
-    - '&6» &3Hover over a race'
-    - '&6» &3for more info!'
+      - '&4» &cSelect your race!'
+      - ''
+      - '&6» &3Hover over a race'
+      - '&6» &3for more info!'
     item-flags:
-    - HIDE_ATTRIBUTES
+      - HIDE_ATTRIBUTES
   banner5:
     display-name: '&0'
     material: BLACK_STAINED_GLASS_PANE
     durability: 0
     slot: 5
     lore:
-    - '&4» &cSelect your race!'
-    - ''
-    - '&6» &3Hover over a race'
-    - '&6» &3for more info!'
+      - '&4» &cSelect your race!'
+      - ''
+      - '&6» &3Hover over a race'
+      - '&6» &3for more info!'
     item-flags:
-    - HIDE_ATTRIBUTES
+      - HIDE_ATTRIBUTES
   banner6:
     display-name: '&0'
     material: BLACK_STAINED_GLASS_PANE
     durability: 0
     slot: 6
     lore:
-    - '&4» &cSelect your race!'
-    - ''
-    - '&6» &3Hover over a race'
-    - '&6» &3for more info!'
+      - '&4» &cSelect your race!'
+      - ''
+      - '&6» &3Hover over a race'
+      - '&6» &3for more info!'
     item-flags:
-    - HIDE_ATTRIBUTES
+      - HIDE_ATTRIBUTES
   banner7:
     display-name: '&0'
     material: BLACK_STAINED_GLASS_PANE
     durability: 0
     slot: 7
     lore:
-    - '&4» &cSelect your race!'
-    - ''
-    - '&6» &3Hover over a race'
-    - '&6» &3for more info!'
+      - '&4» &cSelect your race!'
+      - ''
+      - '&6» &3Hover over a race'
+      - '&6» &3for more info!'
     item-flags:
-    - HIDE_ATTRIBUTES
+      - HIDE_ATTRIBUTES
   banner8:
     display-name: '&0'
     material: BLACK_STAINED_GLASS_PANE
     durability: 0
     slot: 8
     lore:
-    - '&4» &cSelect your race!'
-    - ''
-    - '&6» &3Hover over a race'
-    - '&6» &3for more info!'
+      - '&4» &cSelect your race!'
+      - ''
+      - '&6» &3Hover over a race'
+      - '&6» &3for more info!'
     item-flags:
-    - HIDE_ATTRIBUTES
+      - HIDE_ATTRIBUTES
   banner9:
     display-name: '&0'
     material: BLACK_STAINED_GLASS_PANE
     durability: 0
     slot: 9
     lore:
-    - '&4» &cSelect your race!'
-    - ''
-    - '&6» &3Hover over a race'
-    - '&6» &3for more info!'
+      - '&4» &cSelect your race!'
+      - ''
+      - '&6» &3Hover over a race'
+      - '&6» &3for more info!'
     item-flags:
-    - HIDE_ATTRIBUTES
+      - HIDE_ATTRIBUTES
   banner10:
     display-name: '&0'
     material: BLACK_STAINED_GLASS_PANE
     durability: 0
     slot: 17
     lore:
-    - '&4» &cSelect your race!'
-    - ''
-    - '&6» &3Hover over a race'
-    - '&6» &3for more info!'
+      - '&4» &cSelect your race!'
+      - ''
+      - '&6» &3Hover over a race'
+      - '&6» &3for more info!'
     item-flags:
-    - HIDE_ATTRIBUTES
+      - HIDE_ATTRIBUTES
   banner11:
     display-name: '&0'
     material: BLACK_STAINED_GLASS_PANE
     durability: 0
     slot: 18
     lore:
-    - '&4» &cSelect your race!'
-    - ''
-    - '&6» &3Hover over a race'
-    - '&6» &3for more info!'
+      - '&4» &cSelect your race!'
+      - ''
+      - '&6» &3Hover over a race'
+      - '&6» &3for more info!'
     item-flags:
-    - HIDE_ATTRIBUTES
+      - HIDE_ATTRIBUTES
   banner12:
     display-name: '&0'
     material: BLACK_STAINED_GLASS_PANE
     durability: 0
     slot: 19
     lore:
-    - '&4» &cSelect your race!'
-    - ''
-    - '&6» &3Hover over a race'
-    - '&6» &3for more info!'
+      - '&4» &cSelect your race!'
+      - ''
+      - '&6» &3Hover over a race'
+      - '&6» &3for more info!'
     item-flags:
-    - HIDE_ATTRIBUTES
+      - HIDE_ATTRIBUTES
   banner13:
     display-name: '&0'
     material: BLACK_STAINED_GLASS_PANE
     durability: 0
     slot: 20
     lore:
-    - '&4» &cSelect your race!'
-    - ''
-    - '&6» &3Hover over a race'
-    - '&6» &3for more info!'
+      - '&4» &cSelect your race!'
+      - ''
+      - '&6» &3Hover over a race'
+      - '&6» &3for more info!'
     item-flags:
-    - HIDE_ATTRIBUTES
+      - HIDE_ATTRIBUTES
   banner14:
     display-name: '&0'
     material: BLACK_STAINED_GLASS_PANE
     durability: 0
     slot: 21
     lore:
-    - '&4» &cSelect your race!'
-    - ''
-    - '&6» &3Hover over a race'
-    - '&6» &3for more info!'
+      - '&4» &cSelect your race!'
+      - ''
+      - '&6» &3Hover over a race'
+      - '&6» &3for more info!'
     item-flags:
-    - HIDE_ATTRIBUTES
+      - HIDE_ATTRIBUTES
   banner15:
     display-name: '&0'
     material: BLACK_STAINED_GLASS_PANE
     durability: 0
     slot: 22
     lore:
-    - '&4» &cSelect your race!'
-    - ''
-    - '&6» &3Hover over a race'
-    - '&6» &3for more info!'
+      - '&4» &cSelect your race!'
+      - ''
+      - '&6» &3Hover over a race'
+      - '&6» &3for more info!'
     item-flags:
-    - HIDE_ATTRIBUTES
+      - HIDE_ATTRIBUTES
   banner16:
     display-name: '&0'
     material: BLACK_STAINED_GLASS_PANE
     durability: 0
     slot: 23
     lore:
-    - '&4» &cSelect your race!'
-    - ''
-    - '&6» &3Hover over a race'
-    - '&6» &3for more info!'
+      - '&4» &cSelect your race!'
+      - ''
+      - '&6» &3Hover over a race'
+      - '&6» &3for more info!'
     item-flags:
-    - HIDE_ATTRIBUTES
+      - HIDE_ATTRIBUTES
   banner17:
     display-name: '&0'
     material: BLACK_STAINED_GLASS_PANE
     durability: 0
     slot: 24
     lore:
-    - '&4» &cSelect your race!'
-    - ''
-    - '&6» &3Hover over a race'
-    - '&6» &3for more info!'
+      - '&4» &cSelect your race!'
+      - ''
+      - '&6» &3Hover over a race'
+      - '&6» &3for more info!'
     item-flags:
-    - HIDE_ATTRIBUTES
+      - HIDE_ATTRIBUTES
   banner18:
     display-name: '&0'
     material: BLACK_STAINED_GLASS_PANE
     durability: 0
     slot: 25
     lore:
-    - '&4» &cSelect your race!'
-    - ''
-    - '&6» &3Hover over a race'
-    - '&6» &3for more info!'
+      - '&4» &cSelect your race!'
+      - ''
+      - '&6» &3Hover over a race'
+      - '&6» &3for more info!'
     item-flags:
-    - HIDE_ATTRIBUTES
+      - HIDE_ATTRIBUTES
   banner19:
     display-name: '&0'
     material: BLACK_STAINED_GLASS_PANE
     durability: 0
     slot: 26
     lore:
-    - '&4» &cSelect your race!'
-    - ''
-    - '&6» &3Hover over a race'
-    - '&6» &3for more info!'
+      - '&4» &cSelect your race!'
+      - ''
+      - '&6» &3Hover over a race'
+      - '&6» &3for more info!'
     enchantments:
-    - DURABILITY:1
-    - FIRE_ASPECT:1
+      - DURABILITY:1
+      - FIRE_ASPECT:1
 ```
 
 ## lang.yml
+
 ```yaml
 prefix: '&9Races of Thana&c: '
 
@@ -342,6 +353,7 @@ token:
   refund: '&cYou were given back your token!'
   give_wrong_item: '&cThat is not a race-token!'
   no_item_in_hand: '&cYou must hold an item in your main hand to set it as the race token!'
+  not_enough: '&cYou do not have enough tokens! You need &7%amount%&c.'
   changed: '&aRace token has been changed.'
   not_changed: '&aRace token has not been changed.'
   given: '&aYou have given a race token to %player_displayname%.'
@@ -369,15 +381,16 @@ race:
 ```
 
 ## hooks.yml
+
 ```yaml
 # If you use CombatLogX, you can make it compatible with Races of Thana by enabling it (set to true).
 combatlogx:
-    enabled: false
-    prevent-in-combat:
-        # true = cannot teleport to `/races spawn` in combat
-        home-teleport: true
-        # true = cannot change race in combat
-        change-race: true
-        # message player receives when attempting to go to `/races spawn` in combat
-        teleport-message: "&cYou cannot teleport to the race spawn while in combat!"
+  enabled: false
+  prevent-in-combat:
+    # true = cannot teleport to `/races spawn` in combat
+    home-teleport: true
+    # true = cannot change race in combat
+    change-race: true
+    # message player receives when attempting to go to `/races spawn` in combat
+    teleport-message: "&cYou cannot teleport to the race spawn while in combat!"
 ```
