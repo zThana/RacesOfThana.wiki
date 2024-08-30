@@ -23,12 +23,6 @@ These placeholders can be used in other plugins:
 
 ## config.yml
 
-### Race Token
-
-Race tokens are items that players can use to change their race. More information on how to modify the ItemStack is available in the configuration file.
-
-Every race can have a different token cost, which can be set inside each race's file. For example, `token-cost: 2` would require the player to have 2 race tokens in their inventory in order to select that race.
-
 ```yaml
 # --------------------------- #
 #   Races of Thana // Thana   #
@@ -71,6 +65,7 @@ world-settings:
   worldname2:
     permanent-time: night # The world is considered to be in permanent night-time
 
+# Race tokens are items that players can use to change their race.
 token:
   enabled: true
   # Do players need to have the racesofthana.token.use permission in order to use the token?
@@ -86,6 +81,8 @@ token:
       - '&eto change your race!'
     item-flags:
       - HIDE_ATTRIBUTES
+# Every race can have a different token cost, which can be set inside each race's file.
+# For example, `token-cost: 2` would require the player to have 2 race tokens in their inventory in order to select that race.
 
 # Decorative items within the race selection GUI.
 # Race-specific items are modified within their own configuration file.
