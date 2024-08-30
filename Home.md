@@ -21,4 +21,4 @@ to just the addition of potion effects as a permanent passive, and a set of perm
 
 In need of support? I'd love to help you out via the [Discord server](https://discord.gg/RYKw8Cg) or [discussion thread](https://www.spigotmc.org/threads/332737).
 
-### This wiki is a WIP. If any information is missing, please let me know through the [issues tab](https://github.com/zThana/RacesOfThana/issues).
+**This wiki is a WIP. If any information is missing, please let me know through the [issues tab](https://github.com/zThana/RacesOfThana/issues).**
