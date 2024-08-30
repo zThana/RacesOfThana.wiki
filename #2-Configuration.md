@@ -5,7 +5,8 @@
 **All** placeholders available through PlaceholderAPI are supported within the configuration files. Additionally, "
 %prefix%" gets translated to the configured `prefix` string.
 
-You can use hex colors by using the following format: `&#RRGGBB` (e.g. `&#FF0000` for red). You can customize the prefix of hex colors (the "&#" part) in the `config.yml` file.
+You can use hex colors by using the following format: `&#RRGGBB` (e.g.
+`&#FF0000` for red). You can customize the prefix of hex colors (the "&#" part) in the `config.yml` file.
 
 
 > For the placeholders shown below, replace "racename" with the name of an existing race.
@@ -24,7 +25,9 @@ These placeholders can be used in other plugins:
 
 ### Race Token
 
-Race tokens are items that players can use to change their race. You
+Race tokens are items that players can use to change their race. More information on how to modify the ItemStack is available in the configuration file.
+
+Every race can have a different token cost, which can be set inside each race's file. For example, `token-cost: 2` would require the player to have 2 race tokens in their inventory in order to select that race.
 
 ```yaml
 # --------------------------- #
