@@ -403,13 +403,11 @@ gui:
 
 - `enabled`: Set to `true` to enable the GUI module for the race.
 - `display-name`: The name displayed for the item in the GUI. Supports color codes.
--
-`material`: The material of the item. All available material types can be found [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html).
+- `material`: The material of the item. All available material types can be found [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html).
 - `durability`: The durability value of the item. Useful for custom resource packs.
 - `lore`: A list of lore lines for the item. Supports color codes.
 - `enchantments`: A list of enchantments to apply to the item. Format is `ENCHANTMENT:LEVEL`.
--
-`item-flags`: A list of item flags to apply. All available item flags can be found [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/inventory/ItemFlag.html).
+- `item-flags`: A list of item flags to apply. All available item flags can be found [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/inventory/ItemFlag.html).
 - `slot`: The slot in the GUI where the item will be placed. Set to `99` to hide the item.
 
 ### Custom Heads
