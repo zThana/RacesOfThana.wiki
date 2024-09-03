@@ -16,9 +16,9 @@ These placeholders can be used in the configuration files:
 | --- | --- |
 | %player_name% | Player's name |
 | %player_displayname% | Player's display name |
-| %player_race% | Player's race (for internal use) |
-| %player_race_displayname% | Player's race's display name |
-| %player_race_level% | Player's race's level |
+| %player_race% | Player's race name (for internal use) |
+| %player_race_displayname% | Display name of the player's race |
+| %player_race_level% | Player's race level (-1 if level system is disabled) |
 
 These placeholders can be used in other plugins:
 | Placeholder | Description |
@@ -27,6 +27,8 @@ These placeholders can be used in other plugins:
 | %racesofthana_player_race_displayname% | Player's race's display name |
 | %racesofthana_totalcount_racename% | Total count of a certain race |
 | %racesofthana_onlinecount_racename% | Total online count of a certain race |
+| %racesofthana_race_level% | Player's race level (-1 if level system is disabled) |
+| %player_race_experience% | Player's race experience (-1 if level system is disabled) |
 
 # Configuration Files
 
