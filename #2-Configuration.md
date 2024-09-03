@@ -11,11 +11,20 @@ You can use hex colors by using the following format: `&#RRGGBB` (e.g.
 
 > For the placeholders shown below, replace "racename" with the name of an existing race.
 
+These placeholders can be used in the configuration files:
+| Placeholder | Description |
+| --- | --- |
+| %player_name% | Player's name |
+| %player_displayname% | Player's display name |
+| %player_race% | Player's race (for internal use) |
+| %player_race_displayname% | Player's race's display name |
+| %player_race_level% | Player's race's level |
+
 These placeholders can be used in other plugins:
 | Placeholder | Description |
-| ------- | ------- |
+| --- | --- |
 | %racesofthana_player_race% | Player's race (for internal use) |
-| %racesofthana_player_race_displayname% | Display name of the player's race |
+| %racesofthana_player_race_displayname% | Player's race's display name |
 | %racesofthana_totalcount_racename% | Total count of a certain race |
 | %racesofthana_onlinecount_racename% | Total online count of a certain race |
 
