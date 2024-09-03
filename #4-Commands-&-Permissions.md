@@ -1,6 +1,7 @@
 ![image](https://github.com/user-attachments/assets/be256010-f07b-4d43-91df-1cfe38089a56)
 
-![image](https://github.com/user-attachments/assets/f741388f-5ece-4241-9b45-64e9ab8c50bd)
+![image](https://github.com/user-attachments/assets/f741388f-5ece-4241-9b45-64e9ab8c50bd) \
+Aliases: traces, thanar, thanaraces, racesofthana, rot, races, race
 
 ## Commands
 <> = mandatory arguments || [] = optional arguments
@@ -10,15 +11,15 @@
 | races gui | Open the race GUI for a player | /races gui <player> | /races gui zThana | racesofthana.gui, racesofthana.gui.others
 | races token | Give the race token to a player | /races token <player> | /races token zThana | racesofthana.token.* (view plugin.yml below)
 | races inspect | Check the race of a player | /races inspect <player> | /races inspect zThana | racesofthana.inspect, racesofthana.inspect.others
-| races count | (Debugging tool) View all races and amount of online players of each | /races count | racesofthana.count
-| races debug | (Debugging tool) View in-depth information about a race, config.yml or lang.yml | /races debug config | racesofthana.debug
+| races count | (Debugging tool) View all races and amount of online players of each | /races count | /races count | racesofthana.count
+| races debug | (Debugging tool) View in-depth information about a race, config.yml or lang.yml | /races debug <race/config/lang> | /races debug config | racesofthana.debug
 | races preview | Preview the race GUI. This opens the race GUI but you cannot click on any of the items | /races preview | /races preview | racesofthana.preview
 | races reload | Reload the plugin's configuration files | /races reload | /races reload | racesofthana.reload
 | races spawn | Go to a race's spawn. If no race is specified, teleport to your race's spawn | /races spawn [race] | /races spawn, /races spawn elf | racesofthana.spawn, racesofthana.spawn.override
 | races setspawn | Set the spawn of a race | /races setspawn <race> [level] [enabled] [teleportOnLogin] [teleportOnDeath] | /races setspawn elf, /races setspawn elf 5 true true false | racesofthana.setspawn
 | races setrace, setrace | Set the race of a player | /races setrace <player> <race>, /setrace <player> <race> | /setrace zThana elf | racesofthana.setrace
 | races unset | Unset the race of a player (to nothing) | /races unset <player> | /races unset zThana | racesofthana.unsetrace
-| racechat | Send a message to all online players of your race | /racechat <message> | /racechat Hi, elves! | racesofthana.racechat
+| racechat | Send a message to all online players of your race | /rc, /rchat, /racec, /racechat <message> | /racechat Hi, elves! | racesofthana.racechat
 
 ## plugin.yml
 ```yaml
