@@ -322,19 +322,25 @@ You can change the way each race interacts with water, being out of the water, l
 damage:
   enabled: true
   # Should we modify the player's health when they're in water?
-  water-damage: true
-  # The amount of damage the player should take when they're in water. Set to a negative number to heal the player.
-  water-damage-amount: 0
+  water:
+    enabled: true
+    # The amount of damage the player should take when they're in water. Set to a negative number to heal the player.
+    damage: -2
   # Should we modify the player's health when they're out of water?
-  out-of-water-damage: false
-  # The amount of damage the player should take when they're out of water. Set to a negative number to heal the player.
-  out-of-water-damage-amount: 0
+  out-of-water:
+    enabled: false
+    # The amount of damage the player should take when they're out of water. Set to a negative number to heal the player.
+    damage: 0
   # Should we modify the player's health when they're in lava?
-  lava-damage: false
-  # The amount of damage the player should take when they're in lava. Set to a negative number to heal the player.
-  lava-damage-amount: 0
-  # Should the lava-damage-amount also apply when the player is on fire?
-  affect-fire: false
+  lava:
+    enabled: true
+    # The amount of damage the player should take when they're in lava. Set to a negative number to heal the player.
+    damage: 5
+  # Should we modify the player's health when they're on fire?
+  fire:
+    enabled: true
+    # The amount of damage the player should take when they're on fire. Set to a negative number to heal the player.
+    damage: 4
 ```
 
 ## Combat
