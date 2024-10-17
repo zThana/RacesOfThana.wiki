@@ -7,7 +7,6 @@
 # Modules
 
 > `display-name` will be displayed when using the `%racesofthana_player_race_displayname%` placeholder.
-> `token-cost` is the amount of race tokens the player must have in their inventory to change to that race within the race GUI.
 
 > [!NOTE]
 > Each module requires you to set `enabled` to `true`. This defaults to false when not present.
@@ -242,9 +241,7 @@ attributes:
 ## Potion Effects
 
 You can give each race their own set of potion effects.
-
-All vanilla potion effects can be
-found [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffect.html).
+All vanilla potion effects can be found [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffect.html).
 
 > [!IMPORTANT]
 > Potion effects start counting from 0, meaning that in order to give a player Speed 1, you'd have to assign "SPEED:0".
@@ -284,8 +281,7 @@ potions:
 
 Players can make different sounds depending on their race. This allows you to audibly tell players apart from each other.
 
-You can specify your sounds by providing the namespace first. For example, `customnamespace:your_sound`.
-
+You can specify your sounds by providing the namespace first. For example, `customnamespace:your_sound`.\
 All vanilla sounds can be found [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html). All sound categories can be found [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/SoundCategory.html).
 
 You can configure their hurt, death, and idle sounds. The idle sound will be played at random intervals between the specified range.
@@ -316,31 +312,50 @@ sounds:
 
 ## Damage & Immunity
 
-You can change the way each race interacts with water, being out of the water, lava and fire.
+You can modify the damage dealt to players by various causes.\
+It supports all vanilla damage causes. All vanilla damage causes can be found [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/event/entity/EntityDamageEvent.DamageCause.html).
+
+There are also some custom damage causes available:\
+IN_WATER: Damage dealt by being in water.\
+OUT_OF_WATER: Damage dealt by being out of water.
 
 ```yaml
 damage:
+  # Enable or disable the damage module
   enabled: true
-  # Should we modify the player's health when they're in water?
-  water:
-    enabled: true
-    # The amount of damage the player should take when they're in water. Set to a negative number to heal the player.
-    damage: -2
-  # Should we modify the player's health when they're out of water?
-  out-of-water:
-    enabled: false
-    # The amount of damage the player should take when they're out of water. Set to a negative number to heal the player.
-    damage: 0
-  # Should we modify the player's health when they're in lava?
-  lava:
-    enabled: true
-    # The amount of damage the player should take when they're in lava. Set to a negative number to heal the player.
-    damage: 5
-  # Should we modify the player's health when they're on fire?
-  fire:
-    enabled: true
-    # The amount of damage the player should take when they're on fire. Set to a negative number to heal the player.
-    damage: 4
+
+  # Define damage settings for various causes
+  causes:
+    # Damage settings for lava
+    LAVA:
+      # Enable or disable damage from lava
+      enabled: true
+      # Amount of damage dealt by lava
+      damage: 5
+    # Damage settings for fire
+    FIRE:
+      # Enable or disable damage from fire
+      enabled: true
+      # Amount of damage dealt by fire
+      damage: 4
+    # Damage settings for being in water
+    IN_WATER:
+      # Enable or disable damage from being in water
+      enabled: true
+      # Amount of damage dealt by being in water (negative value indicates healing)
+      damage: -2
+    # Damage settings for being out of water
+    OUT_OF_WATER:
+      # Enable or disable damage from being out of water
+      enabled: true
+      # Amount of damage dealt by being out of water
+      damage: 2
+    # Damage settings for falling
+    FALL:
+      # Enable or disable damage from falling
+      enabled: true
+      # Amount of damage dealt by falling (negative value indicates healing)
+      damage: -1
 ```
 
 ## Combat
@@ -409,11 +424,17 @@ gui:
 
 - `enabled`: Set to `true` to enable the GUI module for the race.
 - `display-name`: The name displayed for the item in the GUI. Supports color codes.
-- `material`: The material of the item. All available material types can be found [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html).
+-
+
+`material`: The material of the item. All available material types can be found [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html).
+
 - `durability`: The durability value of the item. Useful for custom resource packs.
 - `lore`: A list of lore lines for the item. Supports color codes.
 - `enchantments`: A list of enchantments to apply to the item. Format is `ENCHANTMENT:LEVEL`.
-- `item-flags`: A list of item flags to apply. All available item flags can be found [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/inventory/ItemFlag.html).
+-
+
+`item-flags`: A list of item flags to apply. All available item flags can be found [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/inventory/ItemFlag.html).
+
 - `slot`: The slot in the GUI where the item will be placed. Set to `99` to hide the item.
 
 ### Custom Heads
@@ -493,163 +514,3 @@ GoblinSneak:
 # https://ajneb97.gitbook.io/conditionalevents
 # Also you can check that your placeholders give the output you expect by using the parse commands listed on the PlaceholderAPI page
 ```
-
-## Example race file
-
-<details>
-
-```yaml
-display-name: '#aa60c7Elf'
-token-cost: 2
-commands:
-  enabled: true
-  day:
-    - tellraw %player_name% {"text":"The forest whispers to them","color":"green"}
-  night:
-    - tellraw %player_name% {"text":"The moonlight guides their path","color":"blue"}
-  change:
-    - bc %player_name% became a(n) %player_race_displayname%!
-  death:
-    - tellraw %player_name% {"text":"You have fallen in battle","color":"red"}
-  respawn:
-    - tellraw %player_name% {"text":"You have been reborn","color":"green"}
-  levels:
-    3:
-      enabled: true
-      day:
-        - tellraw %player_name% {"text":"The forest screams to them","color":"green"}
-permissions:
-  enabled: true
-  permanent:
-    - nature.sense
-    - archery.master
-    - agility.boost
-  day:
-    - nature.heal
-  night:
-    - night.vision
-  levels:
-    4:
-      permanent:
-        - elven.wisdom
-gui:
-  enabled: true
-  display-name: "   #77abdb•• &8&m━━━━━&r #77abdb🧝 #77abdb&nElf&r #77abdb🧝 &8&m━━━━━&r #77abdb••"
-  material: OAK_SAPLING
-  durability: 0
-  lore:
-    - ''
-    - " #77abdb🧝 #b8f8b8A race of graceful beings who"
-    - " #77abdb🧝 #b8f8b8live in harmony with nature."
-    - ''
-    - " #77abdb🧝 #b8f8b8They have pointed ears, keen senses, and"
-    - " #77abdb🧝 #b8f8b8are skilled in archery and magic."
-    - ''
-    - '   #77abdb•• ━━━━━ •• Effects •• ━━━━━ ••'
-    - " #77abdb🧝 #b8f8b8Base Health: &c-\U0001F5A4\U0001F5A4"
-    - " #77abdb🧝 #b8f8b8Passive: #77abdbNight Vision"
-    - " #77abdb🧝 #b8f8b8Passive (Day): #77abdbSpeed I"
-    - " #77abdb🧝 #b8f8b8Passive (Night): #77abdbJump Boost I"
-  enchantments: [ ]
-  item-flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_UNBREAKABLE
-  slot: 14
-sounds:
-  enabled: true
-  hurt:
-    sound: ENTITY_ALLAY_HURT
-    volume: 1
-    pitch: 1
-    category: MASTER
-  death:
-    sound: ENTITY_ALLAY_DEATH
-    volume: 1
-    pitch: 1
-    category: MASTER
-  idle:
-    sound: ENTITY_ALLAY_AMBIENT_WITH_ITEM
-    volume: 1
-    pitch: 1
-    category: MASTER
-    interval: 5-10
-  levels:
-    2:
-      enabled: true
-      hurt:
-        sound: ENTITY_ALLAY_HURT
-        volume: 1
-        pitch: 1
-        category: MASTER
-      death:
-        sound: ENTITY_ALLAY_DEATH
-        volume: 1
-        pitch: 1
-        category: MASTER
-      idle:
-        sound: ENTITY_ALLAY_AMBIENT_WITH_ITEM
-        volume: 1
-        pitch: 1
-        category: MASTER
-        interval: 5-10
-attributes:
-  enabled: true
-  permanent:
-    - FLIGHT: 80.02
-    - GENERIC_SCALE: 1.2
-  day:
-    - MAX_HEALTH_MODIFIER: 2
-  night:
-    - MAX_HEALTH_MODIFIER: 3
-  levels:
-    2:
-      enabled: true
-      day:
-        - MAX_HEALTH_MODIFIER: 3
-      night:
-        - MAX_HEALTH_MODIFIER: 4
-potions:
-  enabled: true
-  bubbles: false
-  override: false
-  ambient: false
-  permanent:
-    - NIGHT_VISION:0
-  day:
-    - SPEED:0
-  night:
-    - JUMP_BOOST:0
-  levels:
-    2:
-      enabled: true
-      day:
-        - SPEED:1
-      night:
-        - JUMP_BOOST:1
-combat:
-  enabled: true
-  friendly-fire: false
-  allies:
-    - human
-    - dwarf
-damage:
-  enabled: false
-  water-damage: false
-  water-damage-amount: 0
-  out-of-water-damage: false
-  out-of-water-damage-amount: 0
-  lava-damage: false
-  lava-damage-amount: 0
-  affect-fire: false
-location:
-  enabled: true
-  spawn-location: 'world:200:70:200'
-  teleport-on-death: false
-  levels:
-    2:
-      enabled: true
-      spawn-location: 'world:150:65:150'
-      teleport-on-death: false
-```
-
-</details>
