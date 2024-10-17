@@ -7,6 +7,7 @@
 # Modules
 
 > `display-name` will be displayed when using the `%racesofthana_player_race_displayname%` placeholder.
+> `token-cost` is the amount of race tokens the player must have in their inventory to change to that race within the race GUI.
 
 > [!NOTE]
 > Each module requires you to set `enabled` to `true`. This defaults to false when not present.
@@ -240,8 +241,7 @@ attributes:
 
 ## Potion Effects
 
-You can give each race their own set of potion effects.
-All vanilla potion effects can be found [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffect.html).
+You can give each race their own set of potion effects. All vanilla potion effects can be found [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffect.html).
 
 > [!IMPORTANT]
 > Potion effects start counting from 0, meaning that in order to give a player Speed 1, you'd have to assign "SPEED:0".
@@ -424,17 +424,11 @@ gui:
 
 - `enabled`: Set to `true` to enable the GUI module for the race.
 - `display-name`: The name displayed for the item in the GUI. Supports color codes.
--
-
-`material`: The material of the item. All available material types can be found [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html).
-
+- `material`: The material of the item. All available material types can be found [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html).
 - `durability`: The durability value of the item. Useful for custom resource packs.
 - `lore`: A list of lore lines for the item. Supports color codes.
 - `enchantments`: A list of enchantments to apply to the item. Format is `ENCHANTMENT:LEVEL`.
--
-
-`item-flags`: A list of item flags to apply. All available item flags can be found [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/inventory/ItemFlag.html).
-
+- `item-flags`: A list of item flags to apply. All available item flags can be found [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/inventory/ItemFlag.html).
 - `slot`: The slot in the GUI where the item will be placed. Set to `99` to hide the item.
 
 ### Custom Heads
