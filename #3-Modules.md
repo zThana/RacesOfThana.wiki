@@ -241,7 +241,7 @@ attributes:
 
 ## Potion Effects
 
-You can give each race their own set of potion effects. All vanilla potion effects can be found [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffect.html).
+You can give each race their own set of potion effects. All vanilla potion effects can be found [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html).
 
 > [!IMPORTANT]
 > Potion effects start counting from 0, meaning that in order to give a player Speed 1, you'd have to assign "SPEED:0".
