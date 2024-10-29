@@ -1,5 +1,5 @@
 > [!IMPORTANT]
-> This page documents race configuration for the big 4.0 update.
+> This page documents race configuration after the big v4.0 update.
 
 > A complete race configuration file example is provided on the bottom of the page. All examples provided within the
 > documentation of modules are based on that file.
