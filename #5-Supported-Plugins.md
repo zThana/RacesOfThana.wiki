@@ -45,3 +45,10 @@ You can also perform actions when a player changes their race. Thank you to Cosi
       default:
       - 'message: &eThis is a test message for you.' 
 ```
+Note that if you'll only be running commands, you could also use the built-in commands section for each race:
+```yaml
+commands:
+  enabled: true
+  change:
+    - bc %player_name% became a(n) %player_race_displayname%!
+```
