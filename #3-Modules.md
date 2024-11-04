@@ -147,51 +147,6 @@ So `MAX_HEALTH: 20` will work just fine.
 > [!NOTE]
 > Many custom attributes make use of a decimal number to allow for more precise settings. Each setting is documented below.
 
-#### SOFT_LANDING
-
-Percentage-based feather falling without needing an enchantment. If you set it to 50, 50% of the fall damage will be negated. Set it to 100 and 100% of the fall damage will be negated. Make it a negative value to increase the damage instead.
-Example usage for negating 80% of fall damage:
-
-```yaml
-- SOFT_LANDING: 80
-```
-
-#### VAMPIRE
-
-Ignite (damage) when being outside in the sunlight. The value is the amount of damage per second. A negative value will heal the player instead.
-Example usage for 1 full heart of damage per second:
-
-```yaml
-- VAMPIRE: 2
-```
-
-This attribute supports multiple settings by adding a decimal value. For example, when you set the attribute to
-`VAMPIRE: 1`, you can select different settings by doing the following:
-
-```yaml
-- VAMPIRE: 1.01 # If a vampire is wearing a helmet, they will not take sun damage.
-- VAMPIRE: 1.02 # If a vampire has fire resistance, they will not take sun damage.
-- VAMPIRE: 1.03 # If a vampire is either wearing a helmet or has fire resistance, they will not take sun damage.
-```
-
-#### NYCTO
-
-Nyctophobia is an extreme fear of night of darkness. This attribute is the opposite of vampire; when the player's area has a light level lower than 4, it'll deal damage to the player. The value is the amount of damage per second. A negative value will heal the player instead.
-Example usage for 1 full heart of damage per second:
-
-```yaml
-- NYCTO: 2
-```
-
-This attribute supports multiple settings by adding a decimal value. For example, when you set the attribute to
-`NYCTO: 1`, you can select different settings by doing the following:
-
-```yaml
-- NYCTO: 1.01 # When someone with nyctophobia is holding a torch, they will not take damage from darkness.
-- NYCTO: 1.02 # When someone with nyctophobia has night vision, they will not take damage from darkness.
-- NYCTO: 1.03 # When someone with nyctophobia is either holding a torch or has night vision, they will not take damage from darkness.
-```
-
 #### FLIGHT
 
 This attribute allows the player to fly. The value determines which height flight will be disabled at. For example,
@@ -356,6 +311,69 @@ damage:
       enabled: true
       # Amount of damage dealt by falling (negative value indicates healing)
       damage: -1
+```
+
+### Custom Damage Causes & Modifiers
+
+> [!NOTE]
+> Many custom damage causes make use of a decimal number to allow for more precise settings. Each setting is documented below.
+
+#### SOFT_LANDING
+
+Percentage-based feather falling without needing an enchantment. If you set it to 50, 50% of the fall damage will be negated. If you set it to 100, 100% of the fall damage will be negated. Make it a negative value to provide healing instead.
+Example usage for negating 80% of fall damage:
+
+```yaml
+damage:
+  enabled: true
+  causes:
+    SOFT_LANDING:
+      enabled: true
+      damage: 80
+```
+
+#### VAMPIRE
+
+Ignite (damage) when being outside in the sunlight. The value is the amount of damage per second. A negative value will heal the player instead.
+Example usage for 1 full heart of damage per second:
+
+```yaml
+damage:
+  enabled: true
+  causes:
+    VAMPIRE:
+      enabled: true
+      damage: 1.03
+```
+
+This damage modifier supports multiple settings by adding a decimal value. For example, when you set the damage to 1, you can select different settings by doing the following:
+
+```yaml
+1.01 # If a vampire is wearing a helmet, they will not take sun damage.
+1.02 # If a vampire has fire resistance, they will not take sun damage.
+1.03 # If a vampire is either wearing a helmet or has fire resistance, they will not take sun damage.
+```
+
+#### NYCTOPHOBIA
+
+Nyctophobia is an extreme fear of night of darkness. This damage modifier is the opposite of vampire; when the player's area has a light level lower than 4, it'll deal damage to the player. The value is the amount of damage per second. A negative value will heal the player instead.
+Example usage for 1 full heart of damage per second:
+
+```yaml
+damage:
+  enabled: true
+  causes:
+    NYCTOPHOBIA:
+      enabled: true
+      damage: 1.03
+```
+
+This damage modifier supports multiple settings by adding a decimal value. For example, when you set the damage to 1, you can select different settings by doing the following:
+
+```yaml
+1.01 # When someone with nyctophobia is holding a torch, they will not take damage from darkness.
+1.02 # When someone with nyctophobia has night vision, they will not take damage from darkness.
+1.03 # When someone with nyctophobia is either holding a torch or has night vision, they will not take damage from darkness.
 ```
 
 ## Combat
