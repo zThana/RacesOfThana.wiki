@@ -78,35 +78,35 @@ To add an attribute to a player, simply add it to the list and assign a value. F
 ```yaml
 attributes:
   permanent:
-    - GENERIC_MAX_HEALTH: 18
+    - MAX_HEALTH: 18
 ```
 
 We also want to make the player be able to swing faster, so we add the
-`GENERIC_ATTACK_SPEED` attribute and make it twice as much as the default value (4.0) like so:
+`ATTACK_SPEED` attribute and make it twice as much as the default value (4.0) like so:
 
 ```yaml
 attributes:
   permanent:
-    - GENERIC_MAX_HEALTH: 18
-    - GENERIC_ATTACK_SPEED: 8
+    - MAX_HEALTH: 18
+    - ATTACK_SPEED: 8
 ```
 
 We want to make the race slightly bigger during the day but shrink during the night, so we add the
-`GENERIC_SCALE` attribute like so:
+`SCALE` attribute like so:
 
 ```yaml
 attributes:
   permanent:
-    - GENERIC_MAX_HEALTH: 18
-    - GENERIC_ATTACK_SPEED: 8
+    - MAX_HEALTH: 18
+    - ATTACK_SPEED: 8
   day:
-    - GENERIC_SCALE: 1.2
+    - SCALE: 1.2
   night:
-    - GENERIC_SCALE: 0.8
+    - SCALE: 0.8
 ```
 
-To ensure maximum compatibility with other plugins, we'll use the `GENERIC_MAX_HEALTH_MODIFIER` attribute instead of
-`GENERIC_MAX_HEALTH` and take a full heart away. We can also remove "GENERIC_" from the names. Once we're done, we should ensure it's enabled, so we end up with the following:
+To ensure maximum compatibility with other plugins, we'll use the `MAX_HEALTH_MODIFIER` attribute instead of
+`MAX_HEALTH` and take a full heart away. Once we're done, we should ensure it's enabled, so we end up with the following:
 
 ```yaml
 attributes:
@@ -133,14 +133,11 @@ attributes:
   enabled: true
   permanent:
     # regardless of the base health, they will always have 2 full hearts subtracted
-    - GENERIC_MAX_HEALTH_MODIFIER: -4
+    - MAX_HEALTH_MODIFIER: -4
 ```
 
-This works with any vanilla attribute, so you could also do `GENERIC_SCALE_MODIFIER: 0.3`, `GENERIC_ARMOR_MODIFIER: 4`,
+This works with any vanilla attribute, so you could also do `SCALE_MODIFIER: 0.3`, `ARMOR_MODIFIER: 4`,
 etc.
-
-Additionally, for all generic attributes (anything that startas with "GENERIC_"), you can simply leave it out.
-So `MAX_HEALTH: 20` will work just fine.
 
 ### Custom Attributes
 
@@ -187,7 +184,7 @@ attributes:
   enabled: true
   permanent:
     - FLIGHT: 80.02
-    - GENERIC_SCALE: 1.2
+    - SCALE: 1.2
   day:
     - MAX_HEALTH_MODIFIER: 2
   night:
