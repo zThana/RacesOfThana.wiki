@@ -72,6 +72,8 @@ You can give each race their own set of attributes.
 
 All vanilla attributes can be
 found [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/attribute/Attribute.html). [This](https://minecraft.fandom.com/wiki/Attribute) link provides more in-depth information about each attribute.
+> [!IMPORTANT]  
+> Versions below 1.21.2 must provide the prefix of the attribute as well. For example: GENERIC_SCALE, GENERIC_MAX_HEALTH_MODIFIER, etc. 
 
 To add an attribute to a player, simply add it to the list and assign a value. For example, to give a player 18 hearts (1 full heart less than usual), you would do the following:
 
