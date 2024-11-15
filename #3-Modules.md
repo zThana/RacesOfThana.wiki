@@ -446,6 +446,7 @@ gui:
 - `lore`: A list of lore lines for the item. Supports color codes.
 - `enchantments`: A list of enchantments to apply to the item. Format is `ENCHANTMENT:LEVEL`.
 - `item-flags`: A list of item flags to apply. All available item flags can be found [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/inventory/ItemFlag.html).
+- `custom-model-data`: Allows you to define custom models for items. [Extensive information and an example pack can be found here.](https://github.com/Simplexity-Development/Custom_Model_Data_Guide)
 - `slot`: The slot in the GUI where the item will be placed. Set to `99` to hide the item.
 
 ### Custom Heads
