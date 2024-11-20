@@ -159,8 +159,8 @@ This attribute supports multiple settings by adding a decimal value. For example
 `FLIGHT: 80`, you can select different settings by doing the following:
 
 ```yaml
-- FLIGHT: 80.1 # You may only fly above the y value.
-- FLIGHT: 80.2 # You may only fly below the y value.
+- FLIGHT: 80.01 # You may only fly below the y value.
+- FLIGHT: 80.02 # You may only fly above the y value.
 ```
 
 #### SWIM\_SPEED
