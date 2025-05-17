@@ -10,7 +10,7 @@ Races of Thana is only available on SpigotMC through [this](https://www.spigotmc
 
 ## Dependencies
 
-The only hard (required) dependency is a [Vault](https://www.spigotmc.org/resources/34315)/a permissions manager. All other dependencies are soft dependencies (not required)
+The only hard (required) dependency is [Vault](https://www.spigotmc.org/resources/34315). All other dependencies are soft dependencies (not required)
 unless you want to make use of a certain feature.
 
 - Permission Manager: Used for internal permissions & manages permissions of players part of a race.
