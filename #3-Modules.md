@@ -169,7 +169,7 @@ This attribute supports multiple settings by adding a decimal value. For example
 - FLIGHT: 80.2 # You may only fly below the y value.
 ```
 
-#### SWIM\_SPEED
+#### SWIM_SPEED
 
 This attribute modifies the player's swimming speed. The value determines the base speed multiplier.
 Example usage for a base speed multiplier of 1.5:
@@ -199,30 +199,21 @@ attributes:
     - MAX_HEALTH_MODIFIER: 3
 ```
 
-#### SCULK\_SNEAK
+#### SCULK_SNEAK
 
-Prevents the player from triggering sculk sensors. If a player has this attribute, they will not activate any sculk
-sensors in the world.
-Example usage:
-
+Prevents the player from triggering sculk sensors. The value does nothing.
 ```yaml
 attributes:
-permanent:
-  - SCULK_SNEAK: 1
+  permanent:
+    - SCULK_SNEAK: 1
 ```
 
 ### MONSTER_IGNORE
 
 Makes monsters ignore the player. This attribute supports two settings:
-0.01: Monsters will ignore the player unless the player attacks them (aggro on attack).
-0.02: Monsters will never aggro the player, even if attacked.
-Example usage:
-
 ```yaml
-attributes:
-permanent:
-  - MONSTER_IGNORE: 0.01 # Aggro if attacked
-  - MONSTER_IGNORE: 0.02 # Never aggro
+- MONSTER_IGNORE: 1.01 # Monsters will ignore the player unless the player attacks them (aggro on attack).
+- MONSTER_IGNORE: 1.02 # Monsters will never aggro the player, even if attacked.
 ```
 
 ## Potion Effects
