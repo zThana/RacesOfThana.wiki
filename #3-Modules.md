@@ -208,7 +208,7 @@ attributes:
     - SCULK_SNEAK: 1
 ```
 
-### MONSTER_IGNORE
+#### MONSTER_IGNORE
 
 Makes monsters ignore the player. This attribute supports two settings:
 ```yaml
