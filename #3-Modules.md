@@ -7,7 +7,8 @@
 # Modules
 
 > `display-name` will be displayed when using the `%racesofthana_player_race_displayname%` placeholder.
-> `token-cost` is the amount of race tokens the player must have in their inventory to change to that race within the race GUI.
+> `token-cost` is the amount of race tokens the player must have in their inventory to change to that race within the
+> race GUI.
 
 > [!NOTE]
 > Each module requires you to set `enabled` to `true`. This defaults to false when not present.
@@ -29,24 +30,25 @@ commands:
     - tellraw %player_name% {"text":"The moonlight guides their path","color":"blue"}
   change:
     # These commands will be triggered when the player changes to this race.
-    - bc %player_name% became a(n) %player_race_displayname%!
+    - tellraw @a {"text":"%player_name% became a(n) %player_race_displayname%!","color":"green"}
   death:
     # These commands will be triggered when the player dies.
     - tellraw %player_name% {"text":"You have fallen in battle","color":"red"}
   respawn:
     # These commands will be triggered when the player respawns.
     - tellraw %player_name% {"text":"You have been reborn","color":"green"}
-```
+````
 
 ## Permissions
 
-This is a per-race permission manager which requires a permission manager [(see dependencies)](https://github.com/zThana/RacesOfThana/wiki/%231-Installation#dependencies).
+This is a per-race permission manager which requires a permission
+manager [(see dependencies)](https://github.com/zThana/RacesOfThana/wiki/%231-Installation#dependencies).
 
 This supports negated permissions if your permission manager supports that. You can also use this to restrict the player
 from selecting and viewing certain races within the race selection GUI, even if it's done through your own
 implementation.
 
-> [!WARNING]
+> [\!WARNING]
 > This is purely permission-related. If you grant an user access to `/fly` during the day, it might not automatically be
 > turned off when it turns night. This fully depends on how permission nodes interact with that respective plugin.
 
@@ -71,11 +73,11 @@ You can give each race their own set of attributes.
 ### Vanilla Attributes
 
 All vanilla attributes can be
-found [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/attribute/Attribute.html). [This](https://minecraft.fandom.com/wiki/Attribute) link provides more in-depth information about each attribute.
-> [!IMPORTANT]  
-> Versions below 1.21.2 must provide the prefix of the attribute as well. For example: GENERIC_SCALE, GENERIC_MAX_HEALTH_MODIFIER, etc. 
+found [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/attribute/Attribute.html). [This](https://minecraft.fandom.com/wiki/Attribute)
+link provides more in-depth information about each attribute.
 
-To add an attribute to a player, simply add it to the list and assign a value. For example, to give a player 18 hearts (1 full heart less than usual), you would do the following:
+To add an attribute to a player, simply add it to the list and assign a value. For example, to give a player 18 hearts (
+1 full heart less than usual), you would do the following:
 
 ```yaml
 attributes:
@@ -108,7 +110,8 @@ attributes:
 ```
 
 To ensure maximum compatibility with other plugins, we'll use the `MAX_HEALTH_MODIFIER` attribute instead of
-`MAX_HEALTH` and take a full heart away. Once we're done, we should ensure it's enabled, so we end up with the following:
+`MAX_HEALTH` and take a full heart away. Once we're done, we should ensure it's enabled, so we end up with the
+following:
 
 ```yaml
 attributes:
@@ -120,7 +123,7 @@ attributes:
     - SCALE: 1.2
   night:
     - SCALE: 0.8
- ```
+```
 
 ### Vanilla Attribute Modifiers
 
@@ -143,13 +146,20 @@ etc.
 
 ### Custom Attributes
 
-> [!NOTE]
-> Many custom attributes make use of a decimal number to allow for more precise settings. Each setting is documented below.
+> [\!NOTE]
+> Many custom attributes make use of a decimal number to allow for more precise settings or options. Each setting/option
+> is documented
+> below.
 
 #### FLIGHT
 
 This attribute allows the player to fly. The value determines which height flight will be disabled at. For example,
-`FLIGHT: 80` will enable flight for the race until they reach y=80, which will cause them to fall down. Note that as soon as they enter < y=80 again, flight will be re-enabled which prevents fall damage and also enables them to fly again mid-fall.
+`FLIGHT: 80` will enable flight for the race until they reach y=80, which will cause them to fall down. Note that as
+soon as they enter \< y=80 again, flight will be re-enabled which prevents fall damage and also enables them to fly
+again
+mid-fall.
+
+Example usage:
 
 ```yaml
 - FLIGHT: 80
@@ -159,8 +169,8 @@ This attribute supports multiple settings by adding a decimal value. For example
 `FLIGHT: 80`, you can select different settings by doing the following:
 
 ```yaml
-- FLIGHT: 80.01 # You may only fly below the y value.
-- FLIGHT: 80.02 # You may only fly above the y value.
+- FLIGHT: 80.1 # You may only fly above the y value.
+- FLIGHT: 80.2 # You may only fly below the y value.
 ```
 
 #### SWIM\_SPEED
@@ -181,12 +191,37 @@ This attribute supports multiple settings by adding a decimal value. For example
 - SWIM_SPEED: 1.03 # Speed will be multiplied.
 ```
 
+#### SCULK\_SNEAK
+
+This attribute prevents the player from triggering sculk sensors.
+Example usage:
+
+```yaml
+- SCULK_SNEAK: 1
+```
+
+#### MONSTER\_IGNORE
+
+This attribute makes monsters ignore the player.
+Example usage:
+
+```yaml
+- MONSTER_IGNORE: 0.01
+```
+
+This attribute supports two settings by adding a decimal value:
+
+* `0.01`: Monsters will ignore the player unless the player attacks them (aggro on attack).
+* `0.02`: Monsters will never aggro the player, even if attacked.
+
 ```yaml
 attributes:
   enabled: true
   permanent:
     - FLIGHT: 80.02
     - SCALE: 1.2
+    - SCULK_SNEAK: 1
+    - MONSTER_IGNORE: 0.01 # Example of using MONSTER_IGNORE
   day:
     - MAX_HEALTH_MODIFIER: 2
   night:
@@ -195,12 +230,14 @@ attributes:
 
 ## Potion Effects
 
-You can give each race their own set of potion effects. All vanilla potion effects can be found [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html).
+You can give each race their own set of potion effects. All vanilla potion effects can be
+found [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html).
 
-> [!IMPORTANT]
+> [\!IMPORTANT]
 > Potion effects start counting from 0, meaning that in order to give a player Speed 1, you'd have to assign "SPEED:0".
 
-To add a potion effect to a player, simply add it to the list and assign a value. For example, to give a player Speed 1, you would do the following:
+To add a potion effect to a player, simply add it to the list and assign a value. For example, to give a player Speed 1,
+you would do the following:
 
 ```yaml
 potions:
@@ -218,7 +255,8 @@ potions:
     - NIGHT_VISION:0
 ```
 
-Lets give the player a jump boost during the day to allow them to be more agile. After that, we should enable the module:
+Lets give the player a jump boost during the day to allow them to be more agile. After that, we should enable the
+module:
 
 ```yaml
 potions:
@@ -233,12 +271,15 @@ potions:
 
 ## Sounds
 
-Players can make different sounds depending on their race. This allows you to audibly tell players apart from each other.
+Players can make different sounds depending on their race. This allows you to audibly tell players apart from each
+other.
 
-You can specify your sounds by providing the namespace first. For example, `customnamespace:your_sound`.\
-All vanilla sounds can be found [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html). All sound categories can be found [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/SoundCategory.html).
+You can specify your sounds by providing the namespace first. For example, `customnamespace:your_sound`.  
+All vanilla sounds can be found [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html). All sound
+categories can be found [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/SoundCategory.html).
 
-You can configure their hurt, death, and idle sounds. The idle sound will be played at random intervals between the specified range.
+You can configure their hurt, death, and idle sounds. The idle sound will be played at random intervals between the
+specified range.
 
 ```yaml
 sounds:
@@ -266,12 +307,13 @@ sounds:
 
 ## Damage & Immunity
 
-You can modify the damage dealt to players by various causes.\
-It supports all vanilla damage causes. All vanilla damage causes can be found [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/event/entity/EntityDamageEvent.DamageCause.html).
+You can modify the damage dealt to players by various causes.  
+It supports all vanilla damage causes. All vanilla damage causes can be
+found [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/event/entity/EntityDamageEvent.DamageCause.html).
 
-There are also some custom damage causes available:\
-IN_WATER: Damage dealt by being in water.\
-OUT_OF_WATER: Damage dealt by being out of water.
+There are also some custom damage causes available:  
+IN\_WATER: Damage dealt by being in water.  
+OUT\_OF\_WATER: Damage dealt by being out of water.
 
 ```yaml
 damage:
@@ -314,12 +356,16 @@ damage:
 
 ### Custom Damage Causes & Modifiers
 
-> [!NOTE]
-> Many custom damage causes make use of a decimal number to allow for more precise settings. Each setting is documented below.
+> [\!NOTE]
+> Many custom damage causes make use of a decimal number to allow for more precise settings or options. Each
+> setting/option is documented
+> below.
 
-#### SOFT_LANDING
+#### SOFT\_LANDING
 
-Percentage-based feather falling without needing an enchantment. If you set it to 50, 50% of the fall damage will be negated. If you set it to 100, 100% of the fall damage will be negated. Make it a negative value to provide healing instead.
+Percentage-based feather falling without needing an enchantment. If you set it to 50, 50% of the fall damage will be
+negated. If you set it to 100, 100% of the fall damage will be negated. Make it a negative value to provide healing
+instead.
 Example usage for negating 80% of fall damage:
 
 ```yaml
@@ -333,7 +379,8 @@ damage:
 
 #### VAMPIRE
 
-Ignite (damage) when being outside in the sunlight. The value is the amount of damage per second. A negative value will heal the player instead.
+Ignite (damage) when being outside in the sunlight. The value is the amount of damage per second. A negative value will
+heal the player instead.
 Example usage for 1 full heart of damage per second:
 
 ```yaml
@@ -345,7 +392,8 @@ damage:
       damage: 1.03
 ```
 
-This damage modifier supports multiple settings by adding a decimal value. For example, when you set the damage to 1, you can select different settings by doing the following:
+This damage modifier supports multiple settings by adding a decimal value. For example, when you set the damage to 1,
+you can select different settings by doing the following:
 
 ```yaml
 1.01 # If a vampire is wearing a helmet, they will not take sun damage.
@@ -355,7 +403,9 @@ This damage modifier supports multiple settings by adding a decimal value. For e
 
 #### NYCTOPHOBIA
 
-Nyctophobia is an extreme fear of night of darkness. This damage modifier is the opposite of vampire; when the player's area has a light level lower than 4, it'll deal damage to the player. The value is the amount of damage per second. A negative value will heal the player instead.
+Nyctophobia is an extreme fear of night of darkness. This damage modifier is the opposite of vampire; when the player's
+area has a light level lower than 4, it'll deal damage to the player. The value is the amount of damage per second. A
+negative value will heal the player instead.
 Example usage for 1 full heart of damage per second:
 
 ```yaml
@@ -367,7 +417,8 @@ damage:
       damage: 1.03
 ```
 
-This damage modifier supports multiple settings by adding a decimal value. For example, when you set the damage to 1, you can select different settings by doing the following:
+This damage modifier supports multiple settings by adding a decimal value. For example, when you set the damage to 1,
+you can select different settings by doing the following:
 
 ```yaml
 1.01 # When someone with nyctophobia is holding a torch, they will not take damage from darkness.
@@ -380,9 +431,12 @@ This damage modifier supports multiple settings by adding a decimal value. For e
 Water and lava is often not the only threat to players. You can also specify the allies of races.
 
 Allies are not mutual unless specified within the other race's file.
-In the example below, our race is allied with humans and dwarves meaning that our race will not be able to hurt humans nor dwarves, but unless the same is done within the configuration files of humans and dwarves, they're still able to hit this race.
+In the example below, our race is allied with humans and dwarves meaning that our race will not be able to hurt humans
+nor dwarves, but unless the same is done within the configuration files of humans and dwarves, they're still able to hit
+this race.
 
-The friendly fire setting allows you to enable or disable friendly fire for players within the same race. When set to true, players of this race can hurt one another. By default, this is set to false.
+The friendly fire setting allows you to enable or disable friendly fire for players within the same race. When set to
+true, players of this race can hurt one another. By default, this is set to false.
 
 ```yaml
 combat:
@@ -395,7 +449,8 @@ combat:
 
 ## Location
 
-You can specify the spawn location of each race. This can either be used as a spawn point or as a teleport location when the player dies.
+You can specify the spawn location of each race. This can either be used as a spawn point or as a teleport location when
+the player dies.
 Players with the `racesofthana.spawn` permission node are also able to use `/races spawn` to teleport to this location.
 
 This is easier to do through commands, which is why anyone with the `racesofthana.setspawn` permission node can use
@@ -414,7 +469,8 @@ location:
 
 ## GUI Module
 
-The GUI module allows for detailed customization of the race selection interface. This includes setting custom items, enchantments, item flags, and more.
+The GUI module allows for detailed customization of the race selection interface. This includes setting custom items,
+enchantments, item flags, and more.
 
 To enable the GUI module for a race, set `enabled` to
 `true` in the race's configuration file. The following is a simple example for the GUI module:
@@ -441,18 +497,21 @@ gui:
 
 - `enabled`: Set to `true` to enable the GUI module for the race.
 - `display-name`: The name displayed for the item in the GUI. Supports color codes.
-- `material`: The material of the item. All available material types can be found [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html).
+- `material`: The material of the item. All available material types can be
+  found [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html).
 - `durability`: The durability value of the item. Useful for custom resource packs.
 - `lore`: A list of lore lines for the item. Supports color codes.
 - `enchantments`: A list of enchantments to apply to the item. Format is `ENCHANTMENT:LEVEL`.
-- `item-flags`: A list of item flags to apply. All available item flags can be found [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/inventory/ItemFlag.html).
-- `custom-model-data`: Allows you to define custom models for items. [Extensive information and an example pack can be found here.](https://github.com/Simplexity-Development/Custom_Model_Data_Guide)
+- `item-flags`: A list of item flags to apply. All available item flags can be
+  found [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/inventory/ItemFlag.html).
 - `slot`: The slot in the GUI where the item will be placed. Set to `99` to hide the item.
 
 ### Custom Heads
 
 To set a race's GUI item to a custom head, set the `material` to
-`skull:` followed by the custom head value. I highly recommend using [Minecraft Heads](https://minecraft-heads.com). Pick a custom head and scroll to the bottom, copy the bottom value (under Minecraft-URL) and paste it after "skull:". For example:
+`skull:` followed by the custom head value. I highly recommend using [Minecraft Heads](https://minecraft-heads.com).
+Pick a custom head and scroll to the bottom, copy the bottom value (under Minecraft-URL) and paste it after "skull:".
+For example:
 
 ```yaml
 material: "skull:e2274bbf9f179002a1127c1730e470add89c26655b0556b484778f3430086424"
@@ -484,9 +543,12 @@ This configuration sets up a custom head item with enchantments, item flags, and
 
 ## Levels & Experience
 
-Races of Thana supports race-specific levels & experience since v4.0. In order to use this system, you must have [ConditionalEvents](https://www.spigotmc.org/resources/82271) installed. An example configuration for the experience system will be provided soon.
+Races of Thana supports race-specific levels & experience since v4.0. In order to use this system, you must
+have [ConditionalEvents](https://www.spigotmc.org/resources/82271) installed. An example configuration for the
+experience system will be provided soon.
 
-You can customize the formula used to calculate the amount of experience needed to level up for each level, up to the set level cap. For example:
+You can customize the formula used to calculate the amount of experience needed to level up for each level, up to the
+set level cap. For example:
 
 ```yaml
 levels:
