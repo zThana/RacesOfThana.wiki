@@ -1,6 +1,5 @@
 > [!IMPORTANT]
-> This page documents race configuration after the big v4.0 update.
-
+>
 > A complete race configuration file example is provided on the bottom of the page. All examples provided within the
 > documentation of modules are based on that file.
 
@@ -169,7 +168,7 @@ This attribute supports multiple settings by adding a decimal value. For example
 - FLIGHT: 80.2 # You may only fly below the y value.
 ```
 
-#### SWIM_SPEED
+#### SWIM\_SPEED
 
 This attribute modifies the player's swimming speed. The value determines the base speed multiplier.
 Example usage for a base speed multiplier of 1.5:
@@ -199,22 +198,10 @@ attributes:
     - MAX_HEALTH_MODIFIER: 3
 ```
 
-#### SCULK_SNEAK
-
-Prevents the player from triggering sculk sensors. The value does nothing.
-```yaml
-attributes:
-  permanent:
-    - SCULK_SNEAK: 1
-```
-
-#### MONSTER_IGNORE
-
-Makes monsters ignore the player. This attribute supports two settings:
-```yaml
-- MONSTER_IGNORE: 1.01 # Monsters will ignore the player unless the player attacks them (aggro on attack).
-- MONSTER_IGNORE: 1.02 # Monsters will never aggro the player, even if attacked.
-```
+> [!NOTE]
+> For special abilities like preventing sculk sensor activation or making monsters ignore you, see the **Race Events**
+> system in [events.md](events.md). These are now implemented as actions (`SCULK_SNEAK` and `MONSTER_IGNORE`) rather than
+> attributes.
 
 ## Potion Effects
 
@@ -295,123 +282,39 @@ sounds:
 
 ## Damage & Immunity
 
-You can modify the damage dealt to players by various causes.\
-It supports all vanilla damage causes. All vanilla damage causes can be
-found [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/event/entity/EntityDamageEvent.DamageCause.html).
+> [!IMPORTANT]
+> As of v4.0.7, damage causes have been moved to the Race Events system. See **[events.md](events.md)** for complete
+> documentation on creating custom damage mechanics using triggers, conditions, and actions.
 
-There are also some custom damage causes available:\
-IN_WATER: Damage dealt by being in water.\
-OUT_OF_WATER: Damage dealt by being out of water.
+### Legacy Information
 
-```yaml
-damage:
-  # Enable or disable the damage module
-  enabled: true
+The old damage system using decimal modifiers (e.g., `VAMPIRE: 1.03`, `NYCTOPHOBIA: 1.02`) has been replaced with a more
+flexible event-based system.
 
-  # Define damage settings for various causes
-  causes:
-    # Damage settings for lava
-    LAVA:
-      # Enable or disable damage from lava
-      enabled: true
-      # Amount of damage dealt by lava
-      damage: 5
-    # Damage settings for fire
-    FIRE:
-      # Enable or disable damage from fire
-      enabled: true
-      # Amount of damage dealt by fire
-      damage: 4
-    # Damage settings for being in water
-    IN_WATER:
-      # Enable or disable damage from being in water
-      enabled: true
-      # Amount of damage dealt by being in water (negative value indicates healing)
-      damage: -2
-    # Damage settings for being out of water
-    OUT_OF_WATER:
-      # Enable or disable damage from being out of water
-      enabled: true
-      # Amount of damage dealt by being out of water
-      damage: 2
-    # Damage settings for falling
-    FALL:
-      # Enable or disable damage from falling
-      enabled: true
-      # Amount of damage dealt by falling (negative value indicates healing)
-      damage: -1
-```
+For migration examples and how to replicate previous damage behaviors, see
+the [Migration Guide](events.md#migration-from-old-damage-system) in events.md.
 
-### Custom Damage Causes & Modifiers
+## Race Events
 
 > [!NOTE]
-> Many custom damage causes make use of a decimal number to allow for more precise settings. Each setting is documented
-> below.
+> Race Events have been moved to a separate documentation file for better organization.
 
-#### SOFT_LANDING
+For complete documentation on Race Events, including all available conditions, logical operators, examples, and
+migration guide, please
+see **[events.md](events.md)**.
 
-Percentage-based feather falling without needing an enchantment. If you set it to 50, 50% of the fall damage will be
-negated. If you set it to 100, 100% of the fall damage will be negated. Make it a negative value to provide healing
-instead.
-Example usage for negating 80% of fall damage:
+### Quick Overview
 
-```yaml
-damage:
-  enabled: true
-  causes:
-    SOFT_LANDING:
-      enabled: true
-      damage: 80
-```
+Race Events allow you to create custom gameplay mechanics using conditions, logical operators, and actions:
 
-#### VAMPIRE
+- **17 Conditions**: Environment checks (`IN_WATER`, `IS_IN_SUNLIGHT`, `IN_BIOME`, etc.) and player state checks (
+- **17 Conditions**: Environment checks (`IN_WATER`, `IS_IN_SUNLIGHT`, `IN_BIOME`, etc.) and player state checks (
+  `HAS_POTION`, `HOLDING_ITEM`, `WEARING_ITEM`, etc.)
+- **Logical Operators**: `all-of`, `any-of`, `none-of` with nested logic support
+- **Custom Events**: Configure in `events/` folder (e.g., reverse water breathing)
+- **Testing Tools**: `/races debug mechanic <condition> [player]`
 
-Ignite (damage) when being outside in the sunlight. The value is the amount of damage per second. A negative value will
-heal the player instead.
-Example usage for 1 full heart of damage per second:
-
-```yaml
-damage:
-  enabled: true
-  causes:
-    VAMPIRE:
-      enabled: true
-      damage: 1.03
-```
-
-This damage modifier supports multiple settings by adding a decimal value. For example, when you set the damage to 1,
-you can select different settings by doing the following:
-
-```yaml
-1.01 # If a vampire is wearing a helmet, they will not take sun damage.
-1.02 # If a vampire has fire resistance, they will not take sun damage.
-1.03 # If a vampire is either wearing a helmet or has fire resistance, they will not take sun damage.
-```
-
-#### NYCTOPHOBIA
-
-Nyctophobia is an extreme fear of night of darkness. This damage modifier is the opposite of vampire; when the player's
-area has a light level lower than 4, it'll deal damage to the player. The value is the amount of damage per second. A
-negative value will heal the player instead.
-Example usage for 1 full heart of damage per second:
-
-```yaml
-damage:
-  enabled: true
-  causes:
-    NYCTOPHOBIA:
-      enabled: true
-      damage: 1.03
-```
-
-This damage modifier supports multiple settings by adding a decimal value. For example, when you set the damage to 1,
-you can select different settings by doing the following:
-
-```yaml
-1.01 # When someone with nyctophobia is holding a torch, they will not take damage from darkness.
-1.02 # When someone with nyctophobia has night vision, they will not take damage from darkness.
-1.03 # When someone with nyctophobia is either holding a torch or has night vision, they will not take damage from darkness.
-```
+See [events.md](events.md) for complete reference documentation.
 
 ## Combat
 
