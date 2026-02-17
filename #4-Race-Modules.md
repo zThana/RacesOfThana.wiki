@@ -217,9 +217,7 @@ attributes:
 
 > [!NOTE]
 > For special abilities like preventing sculk sensor activation or making monsters ignore you, see the **Race Events**
-> system in [events.md](events.md). These are now implemented as actions (`SCULK_SNEAK` and `MONSTER_IGNORE`) rather
-> than
-> attributes.
+> system in [Race Events](https://github.com/zThana/RacesOfThana/wiki/%235-Race-Events). These are implemented as actions (`SCULK_SNEAK` and `MONSTER_IGNORE`) rather than attributes.
 
 ## Potion Effects
 
