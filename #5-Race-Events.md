@@ -1,7 +1,7 @@
 # Race Events
 
 > [!NOTE]
-> Race Events were introduced in v5.0.
+> Race Events were introduced in v4.0.7.
 >
 > Race Events allow you to create custom mechanics by defining **triggers** (when to check), **conditions** (
 > what must be true/false), and **actions** (what happens).
@@ -52,7 +52,7 @@ The Race Events system uses four core concepts:
 1. **Triggers** - When to check the event (e.g., "every second," "when player moves," "when player joins")
 2. **Conditions** - Checks that must pass (e.g., "is the player in sunlight?", "is player holding a torch?")
 3. **Logical Operators** - How to combine conditions (`all-of`, `any-of`, `none-of`)
-4. **Actions** - What happens when conditions are met (e.g., "deal damage," "heal," "send message")
+4. **Actions** - What happens when conditions are met (e.g., deal damage, heal, send message)
 
 ## Logical Operators
 
@@ -140,8 +140,6 @@ events:
 > The `NONE` condition is useful for race mechanics that should always be active, like passive healing or constant
 > attribute modifications.
 
-### Environment Conditions
-
 #### `IN_LAVA`
 
 Checks if the player is standing in lava.
@@ -221,6 +219,8 @@ Checks if the player is in a specific biome.
 ```
 
 All biome names can be found [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/Biome.html).
+
+## World Conditions
 
 #### `WEATHER:<TYPE>`
 
@@ -334,6 +334,224 @@ Checks if the player has a specific permission node.
 ```yaml
 - HAS_PERMISSION:races.vampire    # Has vampire permission
 - HAS_PERMISSION:fly.enabled      # Has fly permission
+```
+
+### Event Conditions
+
+These conditions check event-specific data and are most useful with corresponding triggers.
+
+#### Damage Event Conditions
+
+Used with `ENTITY_DAMAGE_BY_ENTITY` and `ENTITY_DAMAGE` triggers.
+
+##### `DAMAGE_CAUSE:<CAUSE>`
+
+Checks the cause of damage.
+
+```yaml
+- DAMAGE_CAUSE:FIRE              # Damage from fire
+- DAMAGE_CAUSE:FALL              # Damage from falling
+- DAMAGE_CAUSE:SUFFOCATION       # Damage from suffocation
+- DAMAGE_CAUSE:DROWNING          # Damage from drowning
+- DAMAGE_CAUSE:PLAYER_MELEE      # Damage from player attack
+```
+
+##### `DAMAGE_AMOUNT:<COMPARATOR><VALUE>`
+
+Checks the amount of damage with numeric comparators.
+
+```yaml
+- DAMAGE_AMOUNT:>5.0             # More than 5 damage
+- DAMAGE_AMOUNT:<2.0             # Less than 2 damage
+- DAMAGE_AMOUNT:>=3.0            # 3 or more damage
+- DAMAGE_AMOUNT:<=10.0           # 10 or less damage
+- DAMAGE_AMOUNT:==5.0            # Exactly 5 damage
+```
+
+##### `DAMAGER_TYPE:<ENTITY_TYPE>`
+
+Checks what type of entity dealt the damage.
+
+```yaml
+- DAMAGER_TYPE:PLAYER            # Damage from a player
+- DAMAGER_TYPE:ZOMBIE            # Damage from a zombie
+- DAMAGER_TYPE:SKELETON          # Damage from a skeleton
+- DAMAGER_TYPE:CREEPER           # Damage from a creeper
+```
+
+##### `DAMAGER_NAME:<REGEX_PATTERN>`
+
+Checks the name of the damaging entity using regex matching.
+
+```yaml
+- DAMAGER_NAME:.*Boss.*          # Damager name contains "Boss"
+- DAMAGER_NAME:Zombie.*          # Damager name starts with "Zombie"
+- DAMAGER_NAME:Player1           # Exact entity name match
+```
+
+##### `CRITICAL_HIT:true/false`
+
+Checks if the attack was a critical hit.
+
+```yaml
+- CRITICAL_HIT:true
+- CRITICAL_HIT:false
+```
+
+##### `VICTIM_HEALTH:<COMPARATOR><VALUE>`
+
+Checks the victim's health before taking damage.
+
+```yaml
+- VICTIM_HEALTH:>10.0            # Victim has more than 10 health
+- VICTIM_HEALTH:<5.0             # Victim has less than 5 health
+```
+
+##### `REMAINING_HEALTH:<COMPARATOR><VALUE>`
+
+Checks the victim's health after taking damage.
+
+```yaml
+- REMAINING_HEALTH:>0            # Victim would survive the hit
+- REMAINING_HEALTH:<=0           # Victim would die from this hit
+```
+
+##### `IS_LETHAL:true/false`
+
+Checks if the damage would be fatal to the victim.
+
+```yaml
+- IS_LETHAL:true
+- IS_LETHAL:false
+```
+
+#### Movement Event Conditions
+
+Used with `PLAYER_MOVE`.
+
+##### `DISTANCE_TRAVELED:<COMPARATOR><VALUE>`
+
+Checks how far the player moved in one tick/event.
+
+```yaml
+- DISTANCE_TRAVELED:>0.5         # Player moved more than 0.5 blocks
+- DISTANCE_TRAVELED:<0.1
+- DISTANCE_TRAVELED:>=1.0        # At least 1 block moved
+```
+
+##### `VELOCITY:<COMPARATOR><VALUE>`
+
+Checks the player's current movement velocity.
+
+```yaml
+- VELOCITY:>1.0                  # Moving faster than 1 block/tick
+- VELOCITY:<0.5
+```
+
+##### `DIRECTION:<DIRECTION>`
+
+Checks which direction the player is moving.
+
+```yaml
+- DIRECTION:FORWARD              # Moving forward
+- DIRECTION:BACKWARD             # Moving backward
+- DIRECTION:LEFT                 # Strafing left
+- DIRECTION:RIGHT                # Strafing right
+- DIRECTION:UP                   # Moving upward (jumping)
+- DIRECTION:DOWN                 # Moving downward (falling)
+```
+
+##### `ON_GROUND:true/false`
+
+Checks if the player is standing on a solid block.
+
+```yaml
+- ON_GROUND:true                 # Player on ground
+- ON_GROUND:false                # Player in air/water/falling
+```
+
+##### `IN_LIQUID:true/false`
+
+Checks if the player is in water or lava.
+
+```yaml
+- IN_LIQUID:true                 # Player in water or lava
+- IN_LIQUID:false                # Player not in liquid
+```
+
+##### `Y_CHANGE:<COMPARATOR><VALUE>`
+
+Checks vertical movement (positive = up, negative = down).
+
+```yaml
+- Y_CHANGE:>0                    # Player moving upward
+- Y_CHANGE:<0                    # Player moving downward
+- Y_CHANGE:>0.5                  # Large upward movement (jump)
+```
+
+##### `LAST_BLOCK_TYPE:<BLOCK_TYPE>`
+
+Checks the block type the player moved from.
+
+```yaml
+- LAST_BLOCK_TYPE:GRASS          # Moved from grass block
+- LAST_BLOCK_TYPE:STONE          # Moved from stone
+- LAST_BLOCK_TYPE:WATER          # Moved from water
+```
+
+##### `TARGET_BLOCK_TYPE:<BLOCK_TYPE>`
+
+Checks the block type the player moved to.
+
+```yaml
+- TARGET_BLOCK_TYPE:LAVA         # Moving into lava
+- TARGET_BLOCK_TYPE:FIRE         # Moving into fire
+- TARGET_BLOCK_TYPE:DEEP_DARK    # Moving into deep dark
+```
+
+#### Interaction Event Conditions
+
+Used with `PLAYER_INTERACT`.
+
+##### `INTERACT_ACTION:<ACTION>`
+
+Checks the type of interaction (click type).
+
+```yaml
+- INTERACT_ACTION:RIGHT_CLICK
+- INTERACT_ACTION:LEFT_CLICK
+```
+
+##### `INTERACT_HAND:<HAND>`
+
+Checks which hand was used for interaction.
+
+```yaml
+- INTERACT_HAND:MAIN             # Main hand interaction
+- INTERACT_HAND:OFF              # Off-hand interaction
+```
+
+##### `BLOCK_CLICKED:<BLOCK_TYPE>`
+
+Checks the type of block clicked.
+
+```yaml
+- BLOCK_CLICKED:REDSTONE_BLOCK   # Clicked redstone block
+- BLOCK_CLICKED:OBSIDIAN         # Clicked obsidian
+- BLOCK_CLICKED:BARRIER          # Clicked barrier block
+```
+
+##### `BLOCK_FACING:<FACE>`
+
+Checks which face of the block was clicked.
+
+```yaml
+- BLOCK_FACING:TOP               # Clicked top of block
+- BLOCK_FACING:BOTTOM            # Clicked bottom of block
+- BLOCK_FACING:NORTH             # Clicked north side
+- BLOCK_FACING:SOUTH             # Clicked south side
+- BLOCK_FACING:EAST              # Clicked east side
+- BLOCK_FACING:WEST              # Clicked west side
 ```
 
 ## Condition Examples
@@ -511,6 +729,11 @@ Trigger names are **case-insensitive**. Use the exact trigger names below.
 - `PER_SECOND` - Fires every 20 ticks (once per second)
 - `PER_TICK` - Fires every tick (20x per second, use sparingly)
 
+### Race-Specific Triggers
+
+- `RACE_LEVEL_UP` - Fires when a player's race level increases
+- `RACE_LEVEL_DOWN` - Fires when a player's race level decreases
+
 ### Player Triggers
 
 - `PLAYER_MOVE`
@@ -612,7 +835,7 @@ Trigger names are **case-insensitive**. Use the exact trigger names below.
 
 > [!NOTE]
 > Some triggers do not have a direct player context (e.g., `BREW`, `BLOCK_EXPLODE`). These are still listed for
-> completeness, but your actions may not execute if no player context exists.
+> completeness, but they made not be fully functional as of now.
 
 ## Actions
 
@@ -628,8 +851,8 @@ placeholders (if installed).
 ```
 
 > [!NOTE]
-> **Automatic Hurt Sounds**: When you use the `damage` action, the player automatically hears the hurt sound. You do *
-*NOT** need to add a separate sound action.
+> When you use the `damage` action, the player automatically hears the hurt sound. You do **NOT** need to add a separate
+> sound action.
 
 ### Messages
 
@@ -738,29 +961,18 @@ Spawns particle effects at the player's location.
 **Parameters:**
 
 - **Count**: Number of particles to spawn
-- **OffsetX/Y/Z**: Maximum random offset on each axis (0 = no randomization)
+- **Offset X/Y/Z**: Maximum random offset on each axis (0 = no randomization)
 - **Extra**: Extra data (usually particle speed, default: 0)
 - **Force**: Force render even if player has particles disabled (default: false)
 
 **Examples:**
 
 ```yaml
-# Simple explosion effect
 - particle: EXPLOSION:5
-
-# Spread out flames
 - particle: FLAME:20:1.0:1.0:1.0
-
-# Fast-moving soul particles
 - particle: SOUL:15:0.3:0.3:0.3:0.2
-
-# Force-rendered dragon breath (visible to all)
 - particle: DRAGON_BREATH:30:2.0:1.0:2.0:0.05:true
-
-# Cluster of hearts
 - particle: HEART:8:0.1:0.1:0.1
-
-# Wide spread of enchantment glyphs
 - particle: ENCHANTED_HIT:25:2.0:2.0:2.0:0.3
 ```
 
@@ -771,6 +983,83 @@ Spawns particle effects at the player's location.
 > **Extra/Speed**: Controls particle velocity. Try values between 0.01-0.5 for most particles.
 
 All particle types can be found [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Particle.html).
+
+### Race Experience & Levels
+
+Manage player race progression through experience and level systems. These actions only work if level settings are
+enabled in the main config.
+
+#### Add Experience
+
+```yaml
+- add_race_exp: 100           # Grant 100 experience points
+- add_race_exp: 50            # Smaller reward for minor achievements
+```
+
+#### Remove Experience
+
+```yaml
+- remove_race_exp: 25         # Remove 25 experience points (penalty)
+- remove_race_exp: 100        # Larger penalty
+```
+
+#### Add Race Levels
+
+```yaml
+- add_race_level: 1           # Gain 1 level
+- add_race_level: 5           # Bulk level gain (use cautiously)
+```
+
+#### Remove Race Levels
+
+```yaml
+- remove_race_level: 1        # Lose 1 level (penalty)
+- remove_race_level: 2        # Lose 2 levels
+```
+
+**Example Usage:**
+
+```yaml
+events:
+  BOSS_VICTORY:
+    trigger: ENTITY_DEATH
+    conditions:
+      - DAMAGER_TYPE:PLAYER
+    actions:
+      - add_race_exp: 500
+      - title: "&6Victory!|&eExperience gained![10,70,20]"
+      - sound: ENTITY_PLAYER_LEVELUP:1.0:1.5
+      - particle: FIREWORK:30:2.0:2.0:2.0
+
+  MAJOR_FAILURE:
+    trigger: PLAYER_DEATH
+    conditions:
+      - HAS_RACE:VAMPIRE
+    actions:
+      - remove_race_exp: 100
+      - message: "&c&l✗ You lost 100 experience!"
+      - actionbar: "&cCareless... very careless[80]"
+
+  LEVEL_UP_CELEBRATION:
+    trigger: RACE_LEVEL_UP     # Fires when player's race level increases
+    conditions:
+      - RACE_LEVEL:10           # Only when reaching level 10
+    actions:
+      - title: "&b✦ MILESTONE ✦|&bYou reached level 10![10,70,20]"
+      - sound: ENTITY_ENDER_DRAGON_GROWL:1.0:1.0
+      - particle: DRAGON_BREATH:50:2.0:2.0:2.0:0.1:true
+      - run_server_command: "give %player% diamond 10"
+
+  LEVEL_DOWN_PENALTY:
+    trigger: RACE_LEVEL_DOWN   # Fires when player's race level decreases
+    actions:
+      - message: "&c&l✗ You lost a race level!"
+      - title: "&c&lLEVEL DOWN|&cYour power diminishes...[10,70,20]"
+      - sound: ENTITY_WITHER_DEATH:1.0:0.5
+```
+
+> [!NOTE]
+> - These actions require level settings to be enabled in the main configuration.
 
 ### Special Abilities
 
@@ -945,7 +1234,7 @@ Below are comprehensive examples organized by complexity level.
 Simple events with basic conditions and one or two actions.
 
 <details>
-<summary>💧 Simple Water Healing</summary>
+<summary>?? Simple Water Healing</summary>
 
 A basic race that heals when in water.
 
@@ -1598,7 +1887,7 @@ potions:
 Meta-game mechanics, multi-system interactions, and sophisticated game design patterns.
 
 <details>
-<summary>🌙 Shadow Assassin with Stealth Mechanics (Expert)</summary>
+<summary>🌙 Shadow Assassin with Stealth Mechanics</summary>
 
 Advanced stealth race with invisibility bonuses and damage multipliers based on conditions.
 
@@ -1786,6 +2075,217 @@ attributes:
   permanent:
     - GENERIC_MAX_HEALTH_MODIFIER: -2
     - GENERIC_ATTACK_DAMAGE_MODIFIER: -1
+```
+
+</details>
+
+## Advanced Examples with Event Parameter Conditions
+
+These examples showcase the new Phase 1 event parameter conditions for sophisticated mechanics.
+
+<details>
+<summary>🩸 Blood Mage - Damage-Triggered Abilities</summary>
+
+A mage that reacts to different types of damage with specialized counters.
+
+```yaml
+display-name: '&c&lBlood Mage'
+token-cost: 5
+
+events:
+  enabled: true
+
+  # Powerful counter-attack on heavy melee damage
+  BLOOD_RECOVERY:
+    trigger: ENTITY_DAMAGE_BY_ENTITY
+    conditions:
+      all-of:
+        - DAMAGER_TYPE:PLAYER          # Damage from a player
+        - DAMAGE_AMOUNT:>2.0           # More than 2 damage
+        - REMAINING_HEALTH:>5.0        # Won't be lethal
+    actions:
+      - potion: STRENGTH:1:60
+      - run_server_command: "effect give %player% regeneration 3 1"
+      - particle: CRIMSON_SPORE:20:0.8:0.8:0.8:0.08
+
+  # Overload protection on critical hits
+  CRITICAL_RESILIENCE:
+    trigger: ENTITY_DAMAGE_BY_ENTITY
+    conditions:
+      all-of:
+        - HOLDING_ITEM:STICK
+        - CRITICAL_HIT:true            # Only on critical hits
+        - DAMAGE_AMOUNT:>1.0
+    actions:
+      - potion: RESISTANCE:0:40
+      - actionbar: "&cCritical hit absorbed![5,10,5]"
+
+  # Immediate retaliation on lethal damage
+  LETHAL_RIPOSTE:
+    trigger: ENTITY_DAMAGE_BY_ENTITY
+    conditions:
+      all-of:
+        - IS_LETHAL:true               # Damage would be fatal
+        - DAMAGER_TYPE:PLAYER
+    actions:
+      - damage: 1.0
+      - actionbar: "&4&lDESPERATE STRIKE![5,10,5]"
+```
+
+</details>
+
+<details>
+<summary>🐺 Werewolf - Movement & Direction-Based Mechanics</summary>
+
+A werewolf that gains bonuses when moving forward and is stronger when hunting.
+
+```yaml
+display-name: '&8Werewolf'
+token-cost: 3
+
+events:
+  enabled: true
+
+  # Sprint boost when charging forward
+  CHARGING_ATTACK:
+    trigger: PLAYER_MOVE
+    conditions:
+      all-of:
+        - DIRECTION:FORWARD            # Moving forward
+        - DISTANCE_TRAVELED:>0.5       # Moving significantly
+        - ON_GROUND:true               # On solid ground
+        - PLAYER_SPRINT                # Currently sprinting
+    actions:
+      - potion: SPEED:1:20
+      - potion: STRENGTH:0:20
+      - particle: CRIT:10:0.6:0.6:0.6:0.1
+
+  # Detection penalty when moving backward
+  RETREAT_WEAKNESS:
+    trigger: PLAYER_MOVE
+    conditions:
+      all-of:
+        - DIRECTION:BACKWARD           # Moving backward
+        - DISTANCE_TRAVELED:>0.2
+    actions:
+      - potion: SLOWNESS:0:10
+      - actionbar: "&7You flee in disarray...[5,10,5]"
+
+  # Falling damage nullified with pounce damage
+  POUNCE_ATTACK:
+    trigger: ENTITY_DAMAGE_BY_ENTITY
+    conditions:
+      all-of:
+        - DAMAGER_TYPE:PLAYER
+        - CRITICAL_HIT:true            # Pouncing attack
+        - DAMAGE_AMOUNT:>3.0           # Heavy impact
+    actions:
+      - run_server_command: "effect give %player% strength 5 2"
+      - particle: ANGRY_VILLAGER:25:1.0:1.0:1.0:0.15
+      - title: "&8&lPOUNCE|&cFeral attack![5,30,10]"
+```
+
+</details>
+
+<details>
+<summary>🛠️ Rock Golem - Block-Interaction Based Mechanics</summary>
+
+A golem that gains power from rocky terrain and block interactions.
+
+```yaml
+display-name: '&7&lRock Golem'
+token-cost: 4
+
+events:
+  enabled: true
+
+  # Strength when standing on stone
+  STONE_FOUNDATION:
+    trigger: PLAYER_MOVE
+    conditions:
+      all-of:
+        - TARGET_BLOCK_TYPE:STONE      # Standing on stone
+        - any-of:
+            - LAST_BLOCK_TYPE:DIRT
+            - LAST_BLOCK_TYPE:GRASS
+    actions:
+      - potion: STRENGTH:1:40
+      - potion: RESISTANCE:0:40
+      - particle: BLOCK_CRACK:8:0.5:0.5:0.5:0.05
+
+  # Vulnerability in water
+  WATER_WEAKNESS:
+    trigger: PLAYER_MOVE
+    conditions:
+      all-of:
+        - IN_LIQUID:true               # In water or lava
+        - DISTANCE_TRAVELED:>0.1
+    actions:
+      - damage: 0.5
+      - potion: SLOWNESS:1:20
+      - actionbar: "&bThe liquid weighs you down...[5,10,5]"
+
+  # Altar activation on interaction
+  ALTAR_RITUAL:
+    trigger: PLAYER_INTERACT
+    conditions:
+      all-of:
+        - INTERACT_ACTION:RIGHT_CLICK  # Right-click
+        - BLOCK_CLICKED:REDSTONE_BLOCK # Redstone block
+        - BLOCK_FACING:TOP             # Clicking top surface
+    actions:
+      - damage: 5.0
+      - potion: STRENGTH:2:120
+      - run_player_command: "say Ritual activated!"
+      - particle: REDSTONE:50:2.0:2.0:2.0:0.2
+```
+
+</details>
+
+<details>
+<summary>⚡ Lightning Elemental - Damage Cause Reactions</summary>
+
+An elemental that reacts specifically to electrical and fire damage.
+
+```yaml
+display-name: '&e&lLightning Elemental'
+token-cost: 4
+
+events:
+  enabled: true
+
+  # Absorb lightning and grow stronger
+  LIGHTNING_ABSORPTION:
+    trigger: ENTITY_DAMAGE_BY_ENTITY
+    conditions:
+      all-of:
+        - DAMAGE_CAUSE:LIGHTNING       # Lightning damage
+    actions:
+      - damage: -1.0                   # Heal
+      - potion: STRENGTH:1:100
+      - particle: ELECTRIC_SPARK:30:1.0:1.0:1.0:0.2
+
+  # Fire damage is normal damage
+  FIRE_VULNERABILITY:
+    trigger: ENTITY_DAMAGE_BY_ENTITY
+    conditions:
+      all-of:
+        - DAMAGE_CAUSE:FIRE            # Fire damage
+        - DAMAGE_AMOUNT:>2.0           # Significant damage
+    actions:
+      - potion: SLOWNESS:1:40
+      - actionbar: "&c&lFire weakens your power![5,10,5]"
+
+  # Suffocation triggers escape
+  SUFFOCATION_ESCAPE:
+    trigger: ENTITY_DAMAGE_BY_ENTITY
+    conditions:
+      all-of:
+        - DAMAGE_CAUSE:SUFFOCATION     # Suffocation damage
+    actions:
+      - run_player_command: "effect give @s blindness 2 0"
+      - run_player_command: "effect give @s speed 10 2"
+      - actionbar: "&eEscaping the pressure...[5,10,5]"
 ```
 
 </details>
