@@ -161,24 +161,38 @@ mid-fall.
 ```
 
 This attribute supports multiple settings by adding a decimal value. For example, when you set the attribute to
-`FLIGHT: 80`, you can select different settings by doing the following:
+
+#### FLIGHT
+
+This attribute allows the player to fly when certain Y-level conditions are met.
+
+**New Format (Recommended):**
 
 ```yaml
-- FLIGHT: 80.1 # You may only fly above the y value.
-- FLIGHT: 80.2 # You may only fly below the y value.
+- FLIGHT: 80:BELOW  # Fly below Y=80
+- FLIGHT: 100:ABOVE # Fly above Y=100
 ```
 
-#### SWIM\_SPEED
-
-This attribute modifies the player's swimming speed. The value determines the base speed multiplier.
-Example usage for a base speed multiplier of 1.5:
+**Legacy Format (Still Supported):**
 
 ```yaml
-- SWIM_SPEED: 1.5
+- FLIGHT: 80.01 # You may only fly below the y value.
+- FLIGHT: 80.02 # You may only fly above the y value.
 ```
 
-This attribute supports multiple settings by adding a decimal value. For example, when you set the attribute to
-`SWIM_SPEED: 1.5`, you can select different settings by doing the following:
+#### SWIM_SPEED
+
+This attribute modifies the player's swimming speed.
+
+**New Format (Recommended):**
+
+```yaml
+- SWIM_SPEED: 1.5:MULTIPLY  # Multiply speed by 1.5 (default mode)
+- SWIM_SPEED: 2:ADD         # Add 2 to speed
+- SWIM_SPEED: 1:SUBTRACT    # Subtract 1 from speed
+```
+
+**Legacy Format (Still Supported):**
 
 ```yaml
 - SWIM_SPEED: 1.01 # Speed will be added.
@@ -186,11 +200,14 @@ This attribute supports multiple settings by adding a decimal value. For example
 - SWIM_SPEED: 1.03 # Speed will be multiplied.
 ```
 
+**Example Configuration:**
+
 ```yaml
 attributes:
   enabled: true
   permanent:
-    - FLIGHT: 80.02
+    - FLIGHT: 80:BELOW
+    - SWIM_SPEED: 1.5:MULTIPLY
     - SCALE: 1.2
   day:
     - MAX_HEALTH_MODIFIER: 2
@@ -200,7 +217,8 @@ attributes:
 
 > [!NOTE]
 > For special abilities like preventing sculk sensor activation or making monsters ignore you, see the **Race Events**
-> system in [events.md](events.md). These are now implemented as actions (`SCULK_SNEAK` and `MONSTER_IGNORE`) rather than
+> system in [events.md](events.md). These are now implemented as actions (`SCULK_SNEAK` and `MONSTER_IGNORE`) rather
+> than
 > attributes.
 
 ## Potion Effects
