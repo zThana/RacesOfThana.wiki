@@ -1,7 +1,7 @@
 # Race Events
 
 > [!NOTE]
-> Race Events were introduced in v4.0.7.
+> Race Events were introduced in v5.0.
 >
 > Race Events allow you to create custom mechanics by defining **triggers** (when to check), **conditions** (
 > what must be true/false), and **actions** (what happens).
