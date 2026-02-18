@@ -1234,7 +1234,7 @@ Below are comprehensive examples organized by complexity level.
 Simple events with basic conditions and one or two actions.
 
 <details>
-<summary>?? Simple Water Healing</summary>
+<summary>💧 Simple Water Healing</summary>
 
 A basic race that heals when in water.
 
