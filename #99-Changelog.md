@@ -76,8 +76,7 @@ events:
       - actionbar: "&8&l🌑 &8The darkness terrifies you![100]"
 ```
 
-See the [Migration Guide](https://github.com/zThana/RacesOfThana/wiki/%235-Race-Events) and updated default race files
-for complete examples.
+See the updated default race files for complete examples.
 
 **FIXED**
 
