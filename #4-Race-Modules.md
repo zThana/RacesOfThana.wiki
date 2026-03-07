@@ -1,8 +1,3 @@
-> [!IMPORTANT]
->
-> A complete race configuration file example is provided on the bottom of the page. All examples provided within the
-> documentation of modules are based on that file.
-
 # Modules
 
 > `display-name` will be displayed when using the `%racesofthana_player_race_displayname%` placeholder.
